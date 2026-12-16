@@ -54,14 +54,14 @@ jobs:
           Write-Host "Building release $tag"
 
       - name: Checkout release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ steps.tag.outputs.tag }}
           submodules: recursive
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
 
@@ -189,6 +189,29 @@ jobs:
           $publish = Join-Path (Get-Location) 'build'
           if (-not (Test-Path $publish)) {
             throw "Publish directory '$publish' was not created"
+          }
+
+          # Single-file publish (NETSDK1236) drops native hidapi and the driver
+          # installers instead of copying them next to BetterJoy.exe. Stage them here.
+          function Copy-StagedFile($source, $relativeDest, [long]$minBytes) {
+            if (-not (Test-Path $source)) {
+              throw "Cannot stage $relativeDest; source is missing: $source"
+            }
+            $dest = Join-Path $publish $relativeDest
+            New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+            Copy-Item $source $dest -Force
+            $size = (Get-Item $dest).Length
+            if ($size -lt $minBytes) {
+              throw "$relativeDest is too small ($size bytes) after copy from $source"
+            }
+            Write-Host "Staged $relativeDest ($size bytes)"
+          }
+          Copy-StagedFile 'thirdparty\hidapi\windows\Win32\Release\hidapi.dll' 'x86\hidapi.dll' 50KB
+          Copy-StagedFile 'thirdparty\hidapi\windows\x64\Release\hidapi.dll' 'x64\hidapi.dll' 50KB
+          Copy-StagedFile 'dist\Drivers\HidHide_1.5.230_x64.exe' 'Drivers\HidHide_1.5.230_x64.exe' 1MB
+          Copy-StagedFile 'dist\Drivers\ViGEmBus_1.22.0_x64_x86_arm64.exe' 'Drivers\ViGEmBus_1.22.0_x64_x86_arm64.exe' 1MB
+          if (Test-Path 'dist\Drivers\README.txt') {
+            Copy-Item 'dist\Drivers\README.txt' (Join-Path $publish 'Drivers\README.txt') -Force
           }
 
           $satellite = Join-Path $publish 'zh-CN\BetterJoy.resources.dll'
