@@ -1685,7 +1685,8 @@ public class Joycon
 
             if (!timeSinceRumble.IsRunning || timeSinceRumble.ElapsedMilliseconds > SendRumbleIntervalMs)
             {
-                if (_rumbles.TryDequeue(_rumbleBuf))
+                // Percent. 100 leaves the encoded amplitude unchanged.
+                if (_rumbles.TryDequeue(_rumbleBuf, Config.RumbleIntensity / 100f))
                 {
                     sendRumble = true;
                     timeSinceRumble.Restart();
@@ -3518,15 +3519,28 @@ public class Joycon
             return (byte)(EncodeFrequency(frequency) - 0x40);
         }
 
-        private static void EncodeRumble(Span<byte> rumbleData, float lowFreq, float highFreq, float amplitude)
+        private static void WriteNeutralRumble(Span<byte> rumbleData)
         {
+            rumbleData[0] = 0x0;
+            rumbleData[1] = 0x1;
+            rumbleData[2] = 0x40;
+            rumbleData[3] = 0x40;
+        }
+
+        private static void EncodeRumble(Span<byte> rumbleData, float lowFreq, float highFreq, float amplitude, float intensity)
+        {
+            if (float.IsNaN(intensity))
+            {
+                intensity = 0f;
+            }
+            else
+            {
+                intensity = Math.Clamp(intensity, 0f, 1f);
+            }
+
             if (amplitude <= 0.0f)
             {
-                rumbleData[0] = 0x0;
-                rumbleData[1] = 0x1;
-                rumbleData[2] = 0x40;
-                rumbleData[3] = 0x40;
-
+                WriteNeutralRumble(rumbleData);
                 return;
             }
 
@@ -3534,6 +3548,19 @@ public class Joycon
             var lf = EncodeLowFrequency(lowFreq);
 
             var encodedAmplitude = EncodeAmplitude(amplitude);
+
+            // Full intensity skips the scale so the packet bytes stay identical to older versions.
+            // A scaled code of 0 is the official neutral packet, which is what actually stops the motor.
+            if (intensity < 1f)
+            {
+                encodedAmplitude = RumbleAmplitude.ScaleEncoded(encodedAmplitude, intensity);
+                if (encodedAmplitude == 0)
+                {
+                    WriteNeutralRumble(rumbleData);
+                    return;
+                }
+            }
+
             var ha = EncodeHighAmplitude(encodedAmplitude);
             var la = EncodeLowAmplitude(encodedAmplitude);
 
@@ -3543,7 +3570,7 @@ public class Joycon
             rumbleData[3] = (byte)(la & 0xFF);
         }
 
-        public bool TryDequeue(Span<byte> rumbleData)
+        public bool TryDequeue(Span<byte> rumbleData, float intensity)
         {
             if (!_queue.TryDequeue(out var rumble))
             {
@@ -3555,11 +3582,9 @@ public class Joycon
             rumble.LowAmplitude = Math.Clamp(rumble.LowAmplitude, 0.0f, 1.0f);
             rumble.HighAmplitude = Math.Clamp(rumble.HighAmplitude, 0.0f, 1.0f);
 
-            // Left rumble
-            EncodeRumble(rumbleData[..4], rumble.LowFreq, rumble.HighFreq, rumble.HighAmplitude);
-
-            // Right rumble
-            EncodeRumble(rumbleData.Slice(4, 4), rumble.LowFreq, rumble.HighFreq, rumble.LowAmplitude);
+            // Left and right keep the amplitudes the game sent. Intensity scales each code.
+            EncodeRumble(rumbleData[..4], rumble.LowFreq, rumble.HighFreq, rumble.HighAmplitude, intensity);
+            EncodeRumble(rumbleData.Slice(4, 4), rumble.LowFreq, rumble.HighFreq, rumble.LowAmplitude, intensity);
 
             return true;
         }

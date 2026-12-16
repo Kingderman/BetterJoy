@@ -9,6 +9,7 @@ public class ControllerConfig : Config
     public int LowFreq = 160;
     public int HighFreq = 320;
     public bool EnableRumble = true;
+    public int RumbleIntensity = 100;
     public bool ShowAsXInput = true;
     public bool ShowAsDs4 = false;
     public float StickLeftDeadzone = 0.15f;
@@ -50,6 +51,7 @@ public class ControllerConfig : Config
         LowFreq = config.LowFreq;
         HighFreq = config.HighFreq;
         EnableRumble = config.EnableRumble;
+        RumbleIntensity = config.RumbleIntensity;
         ShowAsXInput = config.ShowAsXInput;
         ShowAsDs4 = config.ShowAsDs4;
         StickLeftDeadzone = config.StickLeftDeadzone;
@@ -90,6 +92,16 @@ public class ControllerConfig : Config
         TryUpdateSetting("LowFreqRumble", ref LowFreq);
         TryUpdateSetting("HighFreqRumble", ref HighFreq);
         TryUpdateSetting("EnableRumble", ref EnableRumble);
+        TryUpdateSetting("RumbleIntensity", ref RumbleIntensity);
+        if (RumbleIntensity is < 0 or > 100)
+        {
+            int entered = RumbleIntensity;
+            RumbleIntensity = Math.Clamp(RumbleIntensity, 0, 100);
+            if (ShowErrors)
+            {
+                _logger?.Log($"Invalid value \"{entered}\" for setting RumbleIntensity! Using safe value \"{RumbleIntensity}\".", LogLevel.Warning);
+            }
+        }
         TryUpdateSetting("ShowAsXInput", ref ShowAsXInput);
         TryUpdateSetting("ShowAsDS4", ref ShowAsDs4);
         TryUpdateSetting("StickLeftDeadzone", ref StickLeftDeadzone);
