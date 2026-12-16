@@ -1,0 +1,272 @@
+# Builds the Windows BetterJoy.zip that upstream ships and uploads it to an existing GitHub release.
+#
+# Run it for the current v0.1 release (after this workflow is on master):
+#   gh workflow run release.yml --repo Kingderman/BetterJoy --ref master -f tag=v0.1
+#
+# A published release runs the same job for that release's tag.
+# The zip is uploaded as BetterJoy.zip and replaces an asset of the same name.
+
+name: Release package
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and upload (for example v0.1)
+        required: true
+        type: string
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  package:
+    name: Build BetterJoy.zip
+    runs-on: windows-latest
+    steps:
+      - name: Resolve release tag
+        id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:EVENT_NAME -eq 'release') {
+            $tag = $env:RELEASE_TAG
+          } else {
+            $tag = $env:INPUT_TAG
+          }
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            throw 'A release tag is required.'
+          }
+          $tag = $tag.Trim()
+          if ($tag -notmatch '^[A-Za-z0-9._-]+$') {
+            throw "Tag '$tag' contains characters this workflow will not pass to git or gh."
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          Write-Host "Building release $tag"
+
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Locate MSBuild and the installed C++ toolset
+        id: msbuild
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) {
+            throw "vswhere was not found at $vswhere"
+          }
+          $install = @(& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath) | Select-Object -First 1
+          if (-not $install) {
+            throw 'The runner has no Visual Studio C++ toolset (VC.Tools.x86.x64).'
+          }
+          $version = @(& $vswhere -latest -products * -property installationVersion) | Select-Object -First 1
+          $msbuild = Join-Path $install 'MSBuild\Current\Bin\MSBuild.exe'
+          if (-not (Test-Path $msbuild)) {
+            throw "MSBuild was not found at $msbuild"
+          }
+          # ViGEmClient.vcxproj pins v145 (VS 18). Override it with the toolset this image actually has.
+          $toolset = if ($version.StartsWith('18.')) { 'v145' } elseif ($version.StartsWith('17.')) { 'v143' } else { $null }
+          if (-not $toolset) {
+            throw "Unsupported Visual Studio installation version '$version'."
+          }
+          "path=$msbuild" >> $env:GITHUB_OUTPUT
+          "toolset=$toolset" >> $env:GITHUB_OUTPUT
+          Write-Host "MSBuild: $msbuild"
+          Write-Host "Visual Studio $version, PlatformToolset $toolset"
+
+      - name: Build hidapi
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msbuild = '${{ steps.msbuild.outputs.path }}'
+          $toolset = '${{ steps.msbuild.outputs.toolset }}'
+          foreach ($platform in @('Win32', 'x64')) {
+            & $msbuild 'thirdparty\hidapi\windows\hidapi.vcxproj' /nologo /v:m /nodeReuse:false /p:Configuration=Release /p:Platform=$platform /p:PlatformToolset=$toolset
+            if ($LASTEXITCODE -ne 0) { throw "hidapi $platform build failed" }
+          }
+          foreach ($dll in @(
+              'thirdparty\hidapi\windows\Win32\Release\hidapi.dll',
+              'thirdparty\hidapi\windows\x64\Release\hidapi.dll')) {
+            if (-not (Test-Path $dll) -or (Get-Item $dll).Length -lt 50KB) {
+              throw "hidapi output is missing or too small: $dll"
+            }
+          }
+
+      - name: Build ViGEmClient
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msbuild = '${{ steps.msbuild.outputs.path }}'
+          $toolset = '${{ steps.msbuild.outputs.toolset }}'
+          foreach ($platform in @('Win32', 'x64')) {
+            & $msbuild 'thirdparty\ViGEm.NET\ViGEmClientNative\src\ViGEmClient.vcxproj' /nologo /v:m /nodeReuse:false /p:Configuration=Release_DLL /p:Platform=$platform /p:PlatformToolset=$toolset
+            if ($LASTEXITCODE -ne 0) { throw "ViGEmClient $platform build failed" }
+          }
+          foreach ($dll in @(
+              'thirdparty\ViGEm.NET\ViGEmClientNative\bin\release\x86\ViGEmClient.dll',
+              'thirdparty\ViGEm.NET\ViGEmClientNative\bin\release\x64\ViGEmClient.dll')) {
+            if (-not (Test-Path $dll) -or (Get-Item $dll).Length -lt 10KB) {
+              throw "ViGEmClient output is missing or too small: $dll"
+            }
+          }
+
+      - name: Pack local NuGet dependencies
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: 1
+          DOTNET_NOLOGO: 1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # nuget.config adds these folders as sources. They must exist before restore,
+          # and BetterJoy's package versions are produced by these projects, not nuget.org.
+          New-Item -ItemType Directory -Force -Path @(
+            'thirdparty\ViGEm.NET\bin',
+            'thirdparty\WindowsInput\WindowsInput\bin\Release'
+          ) | Out-Null
+          dotnet build 'thirdparty\ViGEm.NET\ViGEmClient\ViGEmClient.NET.csproj' -c Release --nologo
+          if ($LASTEXITCODE -ne 0) { throw 'ViGEm.NET build failed' }
+          dotnet build 'thirdparty\WindowsInput\WindowsInput\WindowsInput.csproj' -c Release --nologo
+          if ($LASTEXITCODE -ne 0) { throw 'WindowsInput build failed' }
+          function Copy-PackedNupkg($root, $name, $destDir) {
+            $found = Get-ChildItem $root -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $found) { throw "$name was not packed under $root" }
+            $dest = [System.IO.Path]::GetFullPath((Join-Path $destDir $name))
+            if (-not $found.FullName.Equals($dest, [System.StringComparison]::OrdinalIgnoreCase)) {
+              Copy-Item $found.FullName $dest -Force
+            }
+          }
+          Copy-PackedNupkg 'thirdparty\ViGEm.NET' 'Nefarius.ViGEm.Client.2.0.1.nupkg' 'thirdparty\ViGEm.NET\bin'
+          Copy-PackedNupkg 'thirdparty\WindowsInput\WindowsInput' 'WindowsInput.6.5.0.nupkg' 'thirdparty\WindowsInput\WindowsInput\bin\Release'
+
+      - name: Download driver installers
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = 'dist\Drivers'
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          $files = @{
+            'ViGEmBus_1.22.0_x64_x86_arm64.exe' = 'https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe'
+            'HidHide_1.5.230_x64.exe' = 'https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe'
+          }
+          foreach ($name in $files.Keys) {
+            $path = Join-Path $dest $name
+            & curl.exe -fsSL -L --retry 3 -o $path $files[$name]
+            if ($LASTEXITCODE -ne 0) { throw "Download failed for $name" }
+            $item = Get-Item $path
+            $header = [System.IO.File]::ReadAllBytes($path)[0..1]
+            if ($item.Length -lt 1MB -or $header[0] -ne 0x4D -or $header[1] -ne 0x5A) {
+              throw "$name is not a valid installer ($($item.Length) bytes)"
+            }
+            Write-Host "$name $($item.Length) bytes"
+          }
+
+      - name: Publish BetterJoy
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: 1
+          DOTNET_NOLOGO: 1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet publish BetterJoy --nologo -p:PublishProfile=Properties\PublishProfiles\FolderProfile.pubxml
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
+
+      - name: Assemble BetterJoy.zip
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $publish = Join-Path (Get-Location) 'build'
+          if (-not (Test-Path $publish)) {
+            throw "Publish directory '$publish' was not created"
+          }
+
+          $satellite = Join-Path $publish 'zh-CN\BetterJoy.resources.dll'
+          if (-not (Test-Path $satellite)) {
+            $found = Get-ChildItem -Path . -Recurse -Filter 'BetterJoy.resources.dll' |
+              Where-Object { $_.Directory.Name -eq 'zh-CN' } |
+              Select-Object -First 1
+            if (-not $found) {
+              throw 'zh-CN\BetterJoy.resources.dll was not produced. Localization would be missing from the zip.'
+            }
+            New-Item -ItemType Directory -Force -Path (Split-Path $satellite) | Out-Null
+            Copy-Item $found.FullName $satellite
+          }
+
+          if ((Test-Path (Join-Path $publish 'BetterJoy.exe.config')) -and -not (Test-Path (Join-Path $publish 'BetterJoy.dll.config'))) {
+            Rename-Item (Join-Path $publish 'BetterJoy.exe.config') 'BetterJoy.dll.config'
+          }
+
+          Get-ChildItem $publish -Recurse -Filter '*.pdb' -File | Remove-Item -Force
+          $zip = Join-Path $publish 'BetterJoy.zip'
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Get-ChildItem $publish -Force | Compress-Archive -DestinationPath $zip -CompressionLevel Optimal
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+          try {
+            $names = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
+          } finally {
+            $archive.Dispose()
+          }
+          Write-Host 'Zip entries:'
+          $names | Sort-Object | ForEach-Object { Write-Host "  $_" }
+
+          $required = @(
+            'BetterJoy.exe',
+            'BetterJoy.dll.config',
+            'NOTICE',
+            'x64/hidapi.dll',
+            'x86/hidapi.dll',
+            'Drivers/README.txt',
+            'Drivers/HidHide_1.5.230_x64.exe',
+            'Drivers/ViGEmBus_1.22.0_x64_x86_arm64.exe',
+            '! Install the drivers in the Drivers folder',
+            'zh-CN/BetterJoy.resources.dll'
+          )
+          $missing = @($required | Where-Object { $_ -notin $names })
+          if ($missing.Count -gt 0) {
+            throw "BetterJoy.zip is missing: $($missing -join ', ')"
+          }
+          $pdbs = @($names | Where-Object { $_.EndsWith('.pdb') })
+          if ($pdbs.Count -gt 0) {
+            throw "BetterJoy.zip should not contain pdb files: $($pdbs -join ', ')"
+          }
+
+          $config = Join-Path $publish 'BetterJoy.dll.config'
+          $configText = Get-Content $config -Raw
+          foreach ($key in @('RumbleIntensity', 'Language')) {
+            if ($configText -notmatch [regex]::Escape($key)) {
+              throw "BetterJoy.dll.config does not contain $key"
+            }
+          }
+          Write-Host "BetterJoy.zip is $((Get-Item $zip).Length) bytes"
+
+      - name: Upload BetterJoy.zip to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # A missing asset makes delete-asset exit non-zero. That is expected the first time.
+          $PSNativeCommandUseErrorActionPreference = $false
+          $zip = Join-Path (Get-Location) 'build\BetterJoy.zip'
+          # Replace an asset already attached to this tag. A missing asset is not an error.
+          gh release delete-asset $env:RELEASE_TAG BetterJoy.zip --repo $env:GITHUB_REPOSITORY --yes
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host 'No existing BetterJoy.zip asset to replace.'
+          }
+          gh release upload $env:RELEASE_TAG $zip --repo $env:GITHUB_REPOSITORY --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not upload BetterJoy.zip to release $env:RELEASE_TAG"
+          }
