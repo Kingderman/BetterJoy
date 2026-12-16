@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Main_Title" xml:space="preserve"><value>BetterJoy 长期支持版</value></data>
+  <data name="Main_ConnectedControllers" xml:space="preserve"><value>已连接的手柄</value></data>
+  <data name="Main_Github" xml:space="preserve"><value>GitHub</value></data>
+  <data name="Main_StartInTray" xml:space="preserve"><value>托盘启动</value></data>
+  <data name="Main_StartOnBoot" xml:space="preserve"><value>开机启动</value></data>
+  <data name="Main_AddControllers" xml:space="preserve"><value>添加手柄</value></data>
+  <data name="Main_Configuration" xml:space="preserve"><value>配置</value></data>
+  <data name="Main_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Main_Calibrate" xml:space="preserve"><value>校准</value></data>
+  <data name="Main_Select" xml:space="preserve"><value>选择</value></data>
+  <data name="Main_Remap" xml:space="preserve"><value>映射</value></data>
+  <data name="Main_Locate" xml:space="preserve"><value>定位</value></data>
+  <data name="Main_Show" xml:space="preserve"><value>显示</value></data>
+  <data name="Main_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Main_ConfigTip" xml:space="preserve"><value>配置</value></data>
+  <data name="Main_JoinSplitTip" xml:space="preserve"><value>点击 Joy-Con 可合并或拆分</value></data>
+  <data name="Main_TrayBalloon" xml:space="preserve"><value>点击托盘图标可还原窗口。</value></data>
+  <data name="Main_TrayTitle" xml:space="preserve"><value>BetterJoy</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>界面语言已更改，BetterJoy 将重新启动。</value></data>
+  <data name="Setting_ConfigKey" xml:space="preserve"><value>配置键：{0}</value></data>
+  <data name="Reassign_Title" xml:space="preserve"><value>映射特殊按键</value></data>
+  <data name="Reassign_Capture" xml:space="preserve"><value>截图</value></data>
+  <data name="Reassign_Home" xml:space="preserve"><value>HOME</value></data>
+  <data name="Reassign_SlLeft" xml:space="preserve"><value>左 SL</value></data>
+  <data name="Reassign_SrLeft" xml:space="preserve"><value>左 SR</value></data>
+  <data name="Reassign_SlRight" xml:space="preserve"><value>右 SL</value></data>
+  <data name="Reassign_SrRight" xml:space="preserve"><value>右 SR</value></data>
+  <data name="Reassign_Shake" xml:space="preserve"><value>摇晃</value></data>
+  <data name="Reassign_Inputs" xml:space="preserve"><value>输入</value></data>
+  <data name="Reassign_Actions" xml:space="preserve"><value>动作</value></data>
+  <data name="Reassign_RecentreGyro" xml:space="preserve"><value>陀螺回中</value></data>
+  <data name="Reassign_ActivateGyro" xml:space="preserve"><value>启用陀螺</value></data>
+  <data name="Reassign_SwapAB" xml:space="preserve"><value>交换 A/B</value></data>
+  <data name="Reassign_SwapXY" xml:space="preserve"><value>交换 X/Y</value></data>
+  <data name="Reassign_Ok" xml:space="preserve"><value>确定</value></data>
+  <data name="Reassign_Tip" xml:space="preserve"><value>左键检测输入。
+中键恢复默认。
+右键查看更多选项。</value></data>
+  <data name="Action_None" xml:space="preserve"><value>默认</value></data>
+  <data name="Action_Disabled" xml:space="preserve"><value>禁用</value></data>
+  <data name="ThirdParty_Title" xml:space="preserve"><value>添加第三方手柄</value></data>
+  <data name="ThirdParty_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="ThirdParty_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="ThirdParty_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="ThirdParty_AllDevices" xml:space="preserve"><value>全部设备</value></data>
+  <data name="ThirdParty_SwitchControllers" xml:space="preserve"><value>Switch 手柄</value></data>
+  <data name="ThirdParty_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="ThirdParty_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="ThirdParty_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Button_DpadDown" xml:space="preserve"><value>十字键下</value></data>
+  <data name="Button_DpadRight" xml:space="preserve"><value>十字键右</value></data>
+  <data name="Button_DpadLeft" xml:space="preserve"><value>十字键左</value></data>
+  <data name="Button_DpadUp" xml:space="preserve"><value>十字键上</value></data>
+  <data name="Button_SL" xml:space="preserve"><value>SL</value></data>
+  <data name="Button_SR" xml:space="preserve"><value>SR</value></data>
+  <data name="Button_Minus" xml:space="preserve"><value>−</value></data>
+  <data name="Button_Home" xml:space="preserve"><value>HOME</value></data>
+  <data name="Button_Plus" xml:space="preserve"><value>＋</value></data>
+  <data name="Button_Capture" xml:space="preserve"><value>截图</value></data>
+  <data name="Button_Stick" xml:space="preserve"><value>左摇杆按下</value></data>
+  <data name="Button_Shoulder1" xml:space="preserve"><value>L</value></data>
+  <data name="Button_Shoulder2" xml:space="preserve"><value>ZL</value></data>
+  <data name="Button_B" xml:space="preserve"><value>B</value></data>
+  <data name="Button_A" xml:space="preserve"><value>A</value></data>
+  <data name="Button_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Button_X" xml:space="preserve"><value>X</value></data>
+  <data name="Button_Stick2" xml:space="preserve"><value>右摇杆按下</value></data>
+  <data name="Button_Shoulder21" xml:space="preserve"><value>R</value></data>
+  <data name="Button_Shoulder22" xml:space="preserve"><value>ZR</value></data>
+  <data name="Controller_JoyconLeft" xml:space="preserve"><value>左 Joy-Con</value></data>
+  <data name="Controller_JoyconRight" xml:space="preserve"><value>右 Joy-Con</value></data>
+  <data name="Controller_Pro" xml:space="preserve"><value>Pro 手柄</value></data>
+  <data name="Controller_SNES" xml:space="preserve"><value>SNES 手柄</value></data>
+  <data name="Controller_NES" xml:space="preserve"><value>NES 手柄</value></data>
+  <data name="Controller_FamicomI" xml:space="preserve"><value>红白机 I 手柄</value></data>
+  <data name="Controller_FamicomII" xml:space="preserve"><value>红白机 II 手柄</value></data>
+  <data name="Controller_N64" xml:space="preserve"><value>N64 手柄</value></data>
+  <data name="Controller_Generic" xml:space="preserve"><value>手柄</value></data>
+  <data name="Log_ErrorInitLog" xml:space="preserve"><value>无法初始化日志文件。</value></data>
+  <data name="Log_CannotGetRunOnBoot" xml:space="preserve"><value>无法读取开机启动状态。</value></data>
+  <data name="Log_Closing" xml:space="preserve"><value>正在关闭…</value></data>
+  <data name="Log_Resume" xml:space="preserve"><value>已从睡眠恢复。</value></data>
+  <data name="Log_Suspend" xml:space="preserve"><value>进入睡眠。</value></data>
+  <data name="Log_CannotSetRunOnBoot" xml:space="preserve"><value>无法设置开机启动。</value></data>
+  <data name="Log_ConfigApplied" xml:space="preserve"><value>配置已应用。</value></data>
+  <data name="Log_ConfigWriteError" xml:space="preserve"><value>写入配置失败。</value></data>
+  <data name="Log_ClickToCalibrate" xml:space="preserve"><value>请点击要校准的手柄。</value></data>
+  <data name="Log_ClickToLocate" xml:space="preserve"><value>请点击要定位的手柄。</value></data>
+  <data name="Log_NoMotionData" xml:space="preserve"><value>没有收到体感数据，将继续校准摇杆。手柄是否正常工作？</value></data>
+  <data name="Log_NoStickData" xml:space="preserve"><value>没有收到摇杆位置，校准已取消。手柄是否正常工作？</value></data>
+  <data name="Log_CalibrationDisconnected" xml:space="preserve"><value>手柄已断开，校准已取消。</value></data>
+  <data name="Log_CalibratingMotion" xml:space="preserve"><value>正在校准体感…</value></data>
+  <data name="Log_KeepFlat" xml:space="preserve"><value>请将手柄平放。</value></data>
+  <data name="Log_CalibrationStartsIn" xml:space="preserve"><value>校准将在 {0} 秒后开始。</value></data>
+  <data name="Log_MotionCalibrationDone" xml:space="preserve"><value>体感校准完成。</value></data>
+  <data name="Log_CalibratingStickCenter" xml:space="preserve"><value>正在校准摇杆中心…</value></data>
+  <data name="Log_KeepSticksCenter" xml:space="preserve"><value>请保持摇杆在中心位置。</value></data>
+  <data name="Log_StickCenterDone" xml:space="preserve"><value>摇杆中心校准完成。</value></data>
+  <data name="Log_CalibratingStickRange" xml:space="preserve"><value>正在校准摇杆最大范围…</value></data>
+  <data name="Log_MoveSticksCircle" xml:space="preserve"><value>校准开始后，请把摇杆转满一圈。</value></data>
+  <data name="Log_StickRangeDone" xml:space="preserve"><value>摇杆范围校准完成。</value></data>
+  <data name="Log_ResettingConnection" xml:space="preserve"><value>正在重置连接。</value></data>
+  <data name="Log_UsingUsb" xml:space="preserve"><value>使用 USB 连接。</value></data>
+  <data name="Log_UsingBluetooth" xml:space="preserve"><value>使用蓝牙连接。</value></data>
+  <data name="Log_UnknownDeviceType" xml:space="preserve"><value>未知设备类型：{0}</value></data>
+  <data name="Log_PoweringOff" xml:space="preserve"><value>正在关机。</value></data>
+  <data name="Log_LowBattery" xml:space="preserve"><value>手柄 {0}（{1}）电量过低。</value></data>
+  <data name="Log_Dropped" xml:space="preserve"><value>连接中断。</value></data>
+  <data name="Log_SoftReconnect" xml:space="preserve"><value>正在尝试重新连接…</value></data>
+  <data name="Log_DroppedInvalidHandle" xml:space="preserve"><value>连接中断（无效句柄）。</value></data>
+  <data name="Log_Disconnected" xml:space="preserve"><value>已断开。</value></data>
+  <data name="Log_PollCannotStart" xml:space="preserve"><value>读取线程无法启动。</value></data>
+  <data name="Log_ReceiveThreadError" xml:space="preserve"><value>接收线程出错。</value></data>
+  <data name="Log_SendThreadError" xml:space="preserve"><value>发送线程出错。</value></data>
+  <data name="Log_Ready" xml:space="preserve"><value>已就绪。</value></data>
+  <data name="Log_SensorCalibrationMissing" xml:space="preserve"><value>部分传感器校准数据缺失，已改用默认值。</value></data>
+  <data name="Log_CalibrationReadError" xml:space="preserve"><value>读取校准数据时出错。</value></data>
+  <data name="Log_UsingUserStickCalibration" xml:space="preserve"><value>正在使用用户摇杆校准。</value></data>
+  <data name="Log_UsingControllerStickCalibration" xml:space="preserve"><value>正在使用手柄内置摇杆校准。</value></data>
+  <data name="Log_UsingDefaultStickCalibration" xml:space="preserve"><value>正在使用默认摇杆校准。</value></data>
+  <data name="Log_UsingUserSensorCalibration" xml:space="preserve"><value>正在使用用户体感校准。</value></data>
+  <data name="Log_UsingControllerSensorCalibration" xml:space="preserve"><value>正在使用手柄内置体感校准。</value></data>
+  <data name="Log_UsingDefaultSensorCalibration" xml:space="preserve"><value>正在使用默认体感校准。</value></data>
+  <data name="Log_ReadSpiError" xml:space="preserve"><value>读取 SPI 出错。</value></data>
+  <data name="Log_InvalidSetting" xml:space="preserve"><value>设置 {1} 的值“{0}”无效，已改用安全值“{2}”。</value></data>
+  <data name="Log_InvalidHidapiDll" xml:space="preserve"><value>hidapi.dll 无效（32 位与 64 位不匹配）。</value></data>
+  <data name="Log_HidapiInitFailed" xml:space="preserve"><value>无法初始化 hidapi。</value></data>
+  <data name="Log_HidapiCallbackFailed" xml:space="preserve"><value>无法注册 hidapi 回调。</value></data>
+  <data name="Log_DeviceNotificationError" xml:space="preserve"><value>设备通知任务出错。</value></data>
+  <data name="Log_InvalidProductId" xml:space="preserve"><value>无效的产品 ID：{0}。</value></data>
+  <data name="Log_InvalidThirdPartyType" xml:space="preserve"><value>无效的第三方手柄类型：{0}。</value></data>
+  <data name="Log_UnableToOpenDevice" xml:space="preserve"><value>无法打开设备：{0}。</value></data>
+  <data name="Log_ControllerConnected" xml:space="preserve"><value>[P{0}] {1} 已连接。</value></data>
+  <data name="Log_CouldNotConnect" xml:space="preserve"><value>[P{0}] 无法连接。</value></data>
+  <data name="Log_VirtualConnectRetry" xml:space="preserve"><value>无法连接虚拟手柄，正在重试…</value></data>
+  <data name="Log_VirtualUnjoinedRetry" xml:space="preserve"><value>无法为未合并的 Joy-Con 连接虚拟手柄，正在重试…</value></data>
+  <data name="Log_ControllerDisconnected" xml:space="preserve"><value>[P{0}] {1} 已断开。</value></data>
+  <data name="Log_VirtualReconnected" xml:space="preserve"><value>[P{0}] 虚拟手柄已重新连接。</value></data>
+  <data name="Log_VirtualReconnectRetry" xml:space="preserve"><value>[P{0}] 无法重新连接虚拟手柄，正在重试…</value></data>
+  <data name="Log_HidapiDeregisterFailed" xml:space="preserve"><value>无法注销设备通知回调。</value></data>
+  <data name="Log_VirtualSplitRetry" xml:space="preserve"><value>无法为拆分后的 Joy-Con 连接虚拟手柄，正在重试…</value></data>
+  <data name="Log_UdpSocketClosed" xml:space="preserve"><value>UDP 套接字已关闭。</value></data>
+  <data name="Log_MotionServerPortBusy" xml:space="preserve"><value>无法启动体感服务器。请确认没有其他程序占用端口 {0}。</value></data>
+  <data name="Log_UdpReceiveError" xml:space="preserve"><value>UDP 接收任务出错。</value></data>
+  <data name="Log_UdpSendError" xml:space="preserve"><value>UDP 发送任务出错。</value></data>
+  <data name="Log_MotionServerStarted" xml:space="preserve"><value>体感服务器已在 {0}:{1} 启动。</value></data>
+  <data name="Log_MotionServerStopped" xml:space="preserve"><value>体感服务器已停止。</value></data>
+  <data name="Log_VigemNotFound" xml:space="preserve"><value>无法连接 ViGEmBus。请确认驱动已正确安装。</value></data>
+  <data name="Log_VigemBusy" xml:space="preserve"><value>无法连接 ViGEmBus。驱动正忙。请重启电脑或重新安装驱动。</value></data>
+  <data name="Log_VigemVersion" xml:space="preserve"><value>无法连接 ViGEmBus。已安装的驱动不兼容，请安装更新版本。</value></data>
+  <data name="Log_VigemAlloc" xml:space="preserve"><value>无法连接 ViGEmBus。分配失败。请重启电脑或重新安装驱动。</value></data>
+  <data name="Log_VigemAlreadyConnected" xml:space="preserve"><value>ViGEmBus 已经连接。</value></data>
+  <data name="Log_MotionServerOff" xml:space="preserve"><value>体感服务器已关闭。</value></data>
+  <data name="Log_AllSystemsGo" xml:space="preserve"><value>一切就绪。</value></data>
+  <data name="Log_HidHideNotInstalled" xml:space="preserve"><value>未安装 HidHide。</value></data>
+  <data name="Log_HidHideStartFailed" xml:space="preserve"><value>无法启动 HidHide。</value></data>
+  <data name="Log_HidHideEnabled" xml:space="preserve"><value>HidHide 已启用。</value></data>
+  <data name="Log_NoDeviceInstance" xml:space="preserve"><value>无法获取设备实例。</value></data>
+  <data name="Log_NoParentInstance" xml:space="preserve"><value>无法获取设备父实例。</value></data>
+  <data name="Log_BlockListFailed" xml:space="preserve"><value>无法将手柄加入隐藏列表。</value></data>
+  <data name="Log_HidHideDisableFailed" xml:space="preserve"><value>无法关闭 HidHide。</value></data>
+  <data name="Log_HidHideDisabled" xml:space="preserve"><value>HidHide 已关闭。</value></data>
+  <data name="Log_InstanceAlreadyRunning" xml:space="preserve"><value>BetterJoy 已在运行。</value></data>
+  <data name="Setting_Language_Name" xml:space="preserve"><value>界面语言</value></data>
+  <data name="Setting_Language_Description" xml:space="preserve"><value>auto 跟随 Windows。en 为英语。zh-CN 为简体中文。更改后程序会重新启动。</value></data>
+  <data name="Setting_IP_Name" xml:space="preserve"><value>体感服务器 IP</value></data>
+  <data name="Setting_IP_Description" xml:space="preserve"><value>默认 127.0.0.1。设为 0.0.0.0 可在所有网卡上监听。</value></data>
+  <data name="Setting_Port_Name" xml:space="preserve"><value>体感服务器端口</value></data>
+  <data name="Setting_Port_Description" xml:space="preserve"><value>默认 26760。仅在端口被占用时修改。</value></data>
+  <data name="Setting_MotionServer_Name" xml:space="preserve"><value>体感服务器</value></data>
+  <data name="Setting_MotionServer_Description" xml:space="preserve"><value>开启或关闭 Cemuhook 体感服务器。</value></data>
+  <data name="Setting_LowFreqRumble_Name" xml:space="preserve"><value>低频震动音高</value></data>
+  <data name="Setting_LowFreqRumble_Description" xml:space="preserve"><value>低频震动的音高，范围 41 到 626。不改变强度。默认 160。</value></data>
+  <data name="Setting_HighFreqRumble_Name" xml:space="preserve"><value>高频震动音高</value></data>
+  <data name="Setting_HighFreqRumble_Description" xml:space="preserve"><value>高频震动的音高，范围 82 到 1252。不改变强度。默认 320。</value></data>
+  <data name="Setting_EnableRumble_Name" xml:space="preserve"><value>启用震动</value></data>
+  <data name="Setting_EnableRumble_Description" xml:space="preserve"><value>关闭后，游戏震动不会发送到手柄。</value></data>
+  <data name="Setting_RumbleIntensity_Name" xml:space="preserve"><value>震动强度</value></data>
+  <data name="Setting_RumbleIntensity_Description" xml:space="preserve"><value>百分比，0 到 100。100 为满强度，0 关闭震动。左右马达仍分别控制。</value></data>
+  <data name="Setting_EnableShakeInput_Name" xml:space="preserve"><value>摇晃输入</value></data>
+  <data name="Setting_EnableShakeInput_Description" xml:space="preserve"><value>摇晃手柄会触发一个输入。目前仅对虚拟 DS4 有效。</value></data>
+  <data name="Setting_ShakeInputSensitivity_Name" xml:space="preserve"><value>摇晃灵敏度</value></data>
+  <data name="Setting_ShakeInputSensitivity_Description" xml:space="preserve"><value>摇晃检测的灵敏度。默认 10。</value></data>
+  <data name="Setting_ShakeInputDelay_Name" xml:space="preserve"><value>摇晃间隔</value></data>
+  <data name="Setting_ShakeInputDelay_Description" xml:space="preserve"><value>两次摇晃输入的最小间隔，单位毫秒。不要低于 15。默认 200。</value></data>
+  <data name="Setting_SwapAB_Name" xml:space="preserve"><value>交换 A/B</value></data>
+  <data name="Setting_SwapAB_Description" xml:space="preserve"><value>按键名称交换 A 与 B，包括额外映射的按键。</value></data>
+  <data name="Setting_SwapXY_Name" xml:space="preserve"><value>交换 X/Y</value></data>
+  <data name="Setting_SwapXY_Description" xml:space="preserve"><value>按键名称交换 X 与 Y，包括额外映射的按键。</value></data>
+  <data name="Setting_AllowCalibration_Name" xml:space="preserve"><value>允许校准</value></data>
+  <data name="Setting_AllowCalibration_Description" xml:space="preserve"><value>显示“校准”按钮。</value></data>
+  <data name="Setting_StickLeftDeadzone_Name" xml:space="preserve"><value>左摇杆死区</value></data>
+  <data name="Setting_StickLeftDeadzone_Description" xml:space="preserve"><value>未使用手柄内置校准时的内侧死区，0.0 到 1.0。0 表示无死区。默认 0.15。</value></data>
+  <data name="Setting_StickRightDeadzone_Name" xml:space="preserve"><value>右摇杆死区</value></data>
+  <data name="Setting_StickRightDeadzone_Description" xml:space="preserve"><value>未使用手柄内置校准时的内侧死区，0.0 到 1.0。0 表示无死区。默认 0.15。</value></data>
+  <data name="Setting_StickLeftRange_Name" xml:space="preserve"><value>左摇杆范围</value></data>
+  <data name="Setting_StickLeftRange_Description" xml:space="preserve"><value>外侧范围，0.0 到 1.0。1 为全范围。0.90 大约相当于 10% 外死区。默认 0.90。</value></data>
+  <data name="Setting_StickRightRange_Name" xml:space="preserve"><value>右摇杆范围</value></data>
+  <data name="Setting_StickRightRange_Description" xml:space="preserve"><value>外侧范围，0.0 到 1.0。1 为全范围。0.90 大约相当于 10% 外死区。默认 0.90。</value></data>
+  <data name="Setting_StickLeftAntiDeadzone_Name" xml:space="preserve"><value>左摇杆反死区</value></data>
+  <data name="Setting_StickLeftAntiDeadzone_Description" xml:space="preserve"><value>离开死区后的最小输出，0.0 到 1.0。可用 0.0,0.0 分别设置 X 和 Y。0 表示关闭。</value></data>
+  <data name="Setting_StickRightAntiDeadzone_Name" xml:space="preserve"><value>右摇杆反死区</value></data>
+  <data name="Setting_StickRightAntiDeadzone_Description" xml:space="preserve"><value>离开死区后的最小输出，0.0 到 1.0。可用 0.0,0.0 分别设置 X 和 Y。0 表示关闭。</value></data>
+  <data name="Setting_SticksShape_Name" xml:space="preserve"><value>摇杆形状</value></data>
+  <data name="Setting_SticksShape_Description" xml:space="preserve"><value>circle 圆形，square 方形，n64 八角。这些英文单词是保存的值。</value></data>
+  <data name="Setting_GyroAnalogSliders_Name" xml:space="preserve"><value>陀螺仪扳机</value></data>
+  <data name="Setting_GyroAnalogSliders_Description" xml:space="preserve"><value>用倾斜控制模拟扳机。适用于 Pro 手柄，以及合并或竖持的 Joy-Con。</value></data>
+  <data name="Setting_GyroAnalogSensitivity_Name" xml:space="preserve"><value>陀螺仪扳机灵敏度</value></data>
+  <data name="Setting_GyroAnalogSensitivity_Description" xml:space="preserve"><value>倾斜对扳机的影响。负值会反转方向。默认 400。</value></data>
+  <data name="Setting_UseHidHide_Name" xml:space="preserve"><value>使用 HidHide</value></data>
+  <data name="Setting_UseHidHide_Description" xml:space="preserve"><value>对其他程序隐藏实体手柄。与 Steam 一起使用时建议开启。</value></data>
+  <data name="Setting_HIDHideAlwaysOn_Name" xml:space="preserve"><value>HidHide 保持启用</value></data>
+  <data name="Setting_HIDHideAlwaysOn_Description" xml:space="preserve"><value>退出 BetterJoy 后继续隐藏手柄。</value></data>
+  <data name="Setting_PurgeAffectedDevices_Name" xml:space="preserve"><value>清除隐藏设备</value></data>
+  <data name="Setting_PurgeAffectedDevices_Description" xml:space="preserve"><value>退出时清除 HidHide 的受影响设备列表。</value></data>
+  <data name="Setting_PurgeWhitelist_Name" xml:space="preserve"><value>清除 HidHide 白名单</value></data>
+  <data name="Setting_PurgeWhitelist_Description" xml:space="preserve"><value>启动时清空 HidHide 的程序白名单。可能影响其他程序。</value></data>
+  <data name="Setting_HomeLEDOn_Name" xml:space="preserve"><value>HOME 灯</value></data>
+  <data name="Setting_HomeLEDOn_Description" xml:space="preserve"><value>保持 HOME 键指示灯常亮。</value></data>
+  <data name="Setting_GyroToJoyOrMouse_Name" xml:space="preserve"><value>陀螺仪输出</value></data>
+  <data name="Setting_GyroToJoyOrMouse_Description" xml:space="preserve"><value>none 关闭，joy_left 左摇杆，joy_right 右摇杆，mouse 鼠标。这些英文单词是保存的值。</value></data>
+  <data name="Setting_UseFilteredIMU_Name" xml:space="preserve"><value>滤波体感</value></data>
+  <data name="Setting_UseFilteredIMU_Description" xml:space="preserve"><value>开启为滤波后的体感。关闭为原始体感，响应更快。</value></data>
+  <data name="Setting_AHRS_beta_Name" xml:space="preserve"><value>AHRS beta</value></data>
+  <data name="Setting_AHRS_beta_Description" xml:space="preserve"><value>体感滤波的增益。默认 0.05。</value></data>
+  <data name="Setting_GyroMouseSensitivity_Name" xml:space="preserve"><value>陀螺仪鼠标灵敏度</value></data>
+  <data name="Setting_GyroMouseSensitivity_Description" xml:space="preserve"><value>可用 1200,800 这样的两个数分别设置 X 和 Y。</value></data>
+  <data name="Setting_GyroStickSensitivity_Name" xml:space="preserve"><value>陀螺仪摇杆灵敏度</value></data>
+  <data name="Setting_GyroStickSensitivity_Description" xml:space="preserve"><value>可用 40.0,10.0 这样的两个数分别设置 X 和 Y。</value></data>
+  <data name="Setting_GyroStickReduction_Name" xml:space="preserve"><value>陀螺仪摇杆缩距</value></data>
+  <data name="Setting_GyroStickReduction_Description" xml:space="preserve"><value>陀螺仪控制摇杆时缩小摇杆范围。1 表示不变。默认 1.5。</value></data>
+  <data name="Setting_GyroHoldToggle_Name" xml:space="preserve"><value>按住启用陀螺仪</value></data>
+  <data name="Setting_GyroHoldToggle_Description" xml:space="preserve"><value>开启时需要按住映射键。关闭时按一下切换。</value></data>
+  <data name="Setting_GyroLeftHanded_Name" xml:space="preserve"><value>左手陀螺仪</value></data>
+  <data name="Setting_GyroLeftHanded_Description" xml:space="preserve"><value>两只 Joy-Con 合并时，用左手那只做陀螺仪和摇晃。</value></data>
+  <data name="Setting_DragToggle_Name" xml:space="preserve"><value>拖拽切换</value></data>
+  <data name="Setting_DragToggle_Description" xml:space="preserve"><value>改变映射为鼠标按键时的拖拽方式。</value></data>
+  <data name="Setting_ShowAsXInput_Name" xml:space="preserve"><value>显示为 Xbox</value></data>
+  <data name="Setting_ShowAsXInput_Description" xml:space="preserve"><value>创建虚拟 Xbox 360 手柄。关闭后只能通过体感服务器使用。</value></data>
+  <data name="Setting_ShowAsDS4_Name" xml:space="preserve"><value>显示为 DS4</value></data>
+  <data name="Setting_ShowAsDS4_Description" xml:space="preserve"><value>创建虚拟 DualShock 4。使用前请关闭“显示为 Xbox”。</value></data>
+  <data name="Setting_AutoPowerOff_Name" xml:space="preserve"><value>退出时关机</value></data>
+  <data name="Setting_AutoPowerOff_Description" xml:space="preserve"><value>退出时关闭蓝牙手柄。</value></data>
+  <data name="Setting_PowerOffInactivity_Name" xml:space="preserve"><value>闲置关机</value></data>
+  <data name="Setting_PowerOffInactivity_Description" xml:space="preserve"><value>蓝牙手柄闲置多少分钟后关机。-1 表示不自动关机。</value></data>
+  <data name="Setting_HomeLongPowerOff_Name" xml:space="preserve"><value>长按关机</value></data>
+  <data name="Setting_HomeLongPowerOff_Description" xml:space="preserve"><value>左 Joy-Con 长按截图键，右 Joy-Con 或合并手柄长按 HOME 键 2 秒关机。</value></data>
+  <data name="Setting_ChangeOrientationDoubleClick_Name" xml:space="preserve"><value>双击切换方向</value></data>
+  <data name="Setting_ChangeOrientationDoubleClick_Description" xml:space="preserve"><value>双击摇杆键切换 Joy-Con 的横竖方向。</value></data>
+  <data name="Setting_DoNotRejoinJoycons_Name" xml:space="preserve"><value>Joy-Con 合并</value></data>
+  <data name="Setting_DoNotRejoinJoycons_Description" xml:space="preserve"><value>none 自动合并。horizontal 横持不合并。vertical 竖持不合并。这些英文单词是保存的值。</value></data>
+  <data name="Setting_DebugType_Name" xml:space="preserve"><value>调试日志</value></data>
+  <data name="Setting_DebugType_Description" xml:space="preserve"><value>none、all、comms、threading、motion、rumble、shake 或 dev。这些英文单词是保存的值。调试信息不会显示在窗口里。</value></data>
+</root>

@@ -9,6 +9,7 @@
  - added the calibration of the controller with the calibrate button
  - added deadzone, range and anti-deadzone settings
  - added a rumble intensity setting (0–100%, default 100%)
+ - added a Simplified Chinese interface (`Language` = `auto`, `en`, or `zh-CN`)
  - updated to .NET 10
  - updated hidapi and packages
  - use HidHide instead of the outdated HIDGuardian
@@ -66,6 +67,15 @@ The value scales every rumble packet sent to the controller: game vibration from
 It is one global value. Deadzone, range, and rumble already come from that single configuration file, and each controller (including a joined Joy-Con pair) reads the same file. There is no per-controller settings store to hang a separate strength on.
 
 The scale is applied to the HD rumble amplitude code, which is logarithmic. 50 writes about half of that code, so the motor feels about half as strong, and the encoded bytes stay inside the range the controller accepts.
+
+# Language / 界面语言
+`Language` is the first row of the configuration panel and a key in `App.config`.
+
+* `auto` (the default) follows the Windows display language. Simplified Chinese Windows opens in Chinese.
+* `zh-CN` forces Simplified Chinese, including on an English Windows.
+* `en` forces English.
+
+Choose the value in the dropdown. BetterJoy restarts so the whole window, menus, and log use the new language. The dropdown values stay `auto`, `en`, and `zh-CN` because those are the values saved in `App.config`. Setting names are translated in the panel; the English configuration key is in each row's tooltip. Other dropdowns (`none`, `circle`, `joy_left`, and so on) also keep their English tokens so existing configuration files still load.
 
 # More Info
 Check out the [wiki](https://github.com/Davidobot/BetterJoy/wiki)! There, you'll find all sorts of goodness such as the changelog, description of app settings, the FAQ and Problems page, and info on how to make BetterJoy work with Steam *better*.

@@ -1,5 +1,6 @@
 using BetterJoy.Collections;
 using BetterJoy.Config;
+using BetterJoy.Localization;
 using BetterJoy.Controller.Mapping;
 using BetterJoy.Exceptions;
 using BetterJoy.Forms;
@@ -455,7 +456,7 @@ public class Joycon
 
     public bool Reset()
     {
-        Log("Resetting connection.");
+        Log(UiText.Log_ResettingConnection);
         return SetHCIState(0x01);
     }
 
@@ -476,14 +477,14 @@ public class Joycon
             // Connect
             if (IsUSB)
             {
-                Log("Using USB.");
+                Log(UiText.Log_UsingUsb);
                 GetMAC();
                 USBPairing();
                 //BTManualPairing();
             }
             else
             {
-                Log("Using Bluetooth.");
+                Log(UiText.Log_UsingBluetooth);
                 GetMAC();
             }
 
@@ -786,7 +787,7 @@ public class Joycon
                     Type = ControllerType.FamicomII;
                     break;
                 default:
-                    Log($"Unknown device type: {deviceType:X2}", LogLevel.Warning);
+                    Log(UiText.Format(nameof(UiText.Log_UnknownDeviceType), $"{deviceType:X2}"), LogLevel.Warning);
                     break;
             }
 
@@ -820,7 +821,7 @@ public class Joycon
             return false;
         }
 
-        Log("Powering off.");
+        Log(UiText.Log_PoweringOff);
 
         if (!SetHCIState(0x00) && _device.GetErrorCode() != (int)HIDApi.Device.ErrorCode.DeviceNotConnected)
         {
@@ -848,7 +849,7 @@ public class Joycon
 
         if (!IsUSB && !Charging && Battery <= BatteryLevel.Critical)
         {
-            var msg = $"Controller {PadId} ({GetControllerName()}) - low battery notification!";
+            var msg = UiText.Format(nameof(UiText.Log_LowBattery), PadId, GetControllerName());
             _form.Tooltip(msg);
         }
     }
@@ -1801,7 +1802,7 @@ public class Joycon
             {
                 if (requestPowerOff || (IsUSB && reconnectAttempts >= 3))
                 {
-                    Log("Dropped.", LogLevel.Warning);
+                    Log(UiText.Log_Dropped, LogLevel.Warning);
                     Drop(!requestPowerOff, false);
 
                     // exit
@@ -1817,7 +1818,7 @@ public class Joycon
 
                 if (IsUSB)
                 {
-                    Log("Attempt soft reconnect...");
+                    Log(UiText.Log_SoftReconnect);
                     try
                     {
                         USBPairing();
@@ -1859,11 +1860,11 @@ public class Joycon
                     break;
                 case ReceiveError.InvalidHandle:
                     // should not happen
-                    Log("Dropped (invalid handle).", LogLevel.Error);
+                    Log(UiText.Log_DroppedInvalidHandle, LogLevel.Error);
                     Drop(true, false);
                     break;
                 case ReceiveError.Disconnected:
-                    Log("Disconnected.", LogLevel.Warning);
+                    Log(UiText.Log_Disconnected, LogLevel.Warning);
                     Drop(true, false);
                     break;
                 default:
@@ -2314,7 +2315,7 @@ public class Joycon
     {
         if (_receiveReportsThread != null || _sendCommandsThread != null)
         {
-            Log("Poll thread cannot start!", LogLevel.Error);
+            Log(UiText.Log_PollCannotStart, LogLevel.Error);
             return;
         }
 
@@ -2334,7 +2335,7 @@ public class Joycon
                 }
                 catch (Exception e)
                 {
-                    Log("Thread receive reports error.", e);
+                    Log(UiText.Log_ReceiveThreadError, e);
                     throw;
                 }
             }
@@ -2357,7 +2358,7 @@ public class Joycon
                 }
                 catch (Exception e)
                 {
-                    Log("Thread send commands error.", e);
+                    Log(UiText.Log_SendThreadError, e);
                     throw;
                 }
             }
@@ -2372,7 +2373,7 @@ public class Joycon
         _receiveReportsThread.Start();
         Log("Thread receive reports started.", LogLevel.Debug);
 
-        Log("Ready.");
+        Log(UiText.Log_Ready);
     }
 
     private static float GetOctagonRadius(float angle, float cardinalRadius, float diagonalRadius)
@@ -2684,7 +2685,7 @@ public class Joycon
 
             if (_motionCalibration.UsedDefaultValues)
             {
-                Log("Some sensor calibrations datas are missing, fallback to default ones.", LogLevel.Warning);
+                Log(UiText.Log_SensorCalibrationMissing, LogLevel.Warning);
             }
 
             DebugPrint(_motionCalibration, DebugType.Motion);
@@ -2692,7 +2693,7 @@ public class Joycon
 
         if (!ok)
         {
-            Log("Error while reading calibration datas.", LogLevel.Error);
+            Log(UiText.Log_CalibrationReadError, LogLevel.Error);
         }
 
         _DumpedCalibration = ok;
@@ -2713,13 +2714,11 @@ public class Joycon
             _SticksCalibrated = false;
         }
 
-        var calibrationType = _SticksCalibrated ? "user" : _DumpedCalibration ? "controller" : "default";
-        Log($"Using {calibrationType} sticks calibration.");
+        Log(StickCalibrationMessage());
 
         if (MotionSupported())
         {
-            calibrationType = _motionCalibrated ? "user" : _DumpedCalibration ? "controller" : "default";
-            Log($"Using {calibrationType} sensors calibration.");
+            Log(SensorCalibrationMessage());
         }
     }
 
@@ -2873,7 +2872,7 @@ public class Joycon
             }
         }
 
-        Log("ReadSPI error.", LogLevel.Error);
+        Log(UiText.Log_ReadSpiError, LogLevel.Error);
 
         return readBuf;
     }
@@ -3328,17 +3327,37 @@ public class Joycon
         return type switch
         {
 #pragma warning disable IDE0055 // Disable formatting
-            ControllerType.JoyconLeft  => "Left joycon",
-            ControllerType.JoyconRight => "Right joycon",
-            ControllerType.Pro         => "Pro controller",
-            ControllerType.SNES        => "SNES controller",
-            ControllerType.NES         => "NES controller",
-            ControllerType.FamicomI    => "Famicom I controller",
-            ControllerType.FamicomII   => "Famicom II controller",
-            ControllerType.N64         => "N64 controller",
-            _                          => "Controller"
+            ControllerType.JoyconLeft  => UiText.Controller_JoyconLeft,
+            ControllerType.JoyconRight => UiText.Controller_JoyconRight,
+            ControllerType.Pro         => UiText.Controller_Pro,
+            ControllerType.SNES        => UiText.Controller_SNES,
+            ControllerType.NES         => UiText.Controller_NES,
+            ControllerType.FamicomI    => UiText.Controller_FamicomI,
+            ControllerType.FamicomII   => UiText.Controller_FamicomII,
+            ControllerType.N64         => UiText.Controller_N64,
+            _                          => UiText.Controller_Generic
 #pragma warning restore IDE0055
         };
+    }
+
+    private string StickCalibrationMessage()
+    {
+        if (_SticksCalibrated)
+        {
+            return UiText.Log_UsingUserStickCalibration;
+        }
+
+        return _DumpedCalibration ? UiText.Log_UsingControllerStickCalibration : UiText.Log_UsingDefaultStickCalibration;
+    }
+
+    private string SensorCalibrationMessage()
+    {
+        if (_motionCalibrated)
+        {
+            return UiText.Log_UsingUserSensorCalibration;
+        }
+
+        return _DumpedCalibration ? UiText.Log_UsingControllerSensorCalibration : UiText.Log_UsingDefaultSensorCalibration;
     }
 
     public string GetControllerName()

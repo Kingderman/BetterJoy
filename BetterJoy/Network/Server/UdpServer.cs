@@ -1,5 +1,6 @@
 using BetterJoy.Controller;
 using BetterJoy.Controller.Mapping;
+using BetterJoy.Localization;
 using BetterJoy.Logging;
 using System;
 using System.Collections.Generic;
@@ -637,7 +638,7 @@ public class UdpServer
         // Ignore closing
         catch (SocketException e)
         {
-            _logger?.Log("UDP socket closed.", e, LogLevel.Warning);
+            _logger?.Log(UiText.Log_UdpSocketClosed, e, LogLevel.Warning);
         }
     }
 
@@ -658,9 +659,7 @@ public class UdpServer
         {
             _udpSock.Close();
 
-            _logger?.Log(
-                $"Could not start motion server. Make sure that no other applications using the port {port} are running.", e
-            );
+            _logger?.Log(UiText.Format(nameof(UiText.Log_MotionServerPortBusy), port), e);
             return;
         }
 
@@ -693,7 +692,7 @@ public class UdpServer
                 }
                 catch (Exception e)
                 {
-                    _logger?.Log("Task UDP receive error.", e);
+                    _logger?.Log(UiText.Log_UdpReceiveError, e);
                     throw;
                 }
             }
@@ -714,7 +713,7 @@ public class UdpServer
                 }
                 catch (Exception e)
                 {
-                    _logger?.Log("Task UDP send error.", e);
+                    _logger?.Log(UiText.Log_UdpSendError, e);
                     throw;
                 }
             }
@@ -722,7 +721,7 @@ public class UdpServer
         _logger?.Log("Task UDP send started.", LogLevel.Debug);
 
         Running = true;
-        _logger?.Log($"Motion server started on {ip}:{port}.");
+        _logger?.Log(UiText.Format(nameof(UiText.Log_MotionServerStarted), ip, port));
     }
 
     public async Task Stop()
@@ -743,7 +742,7 @@ public class UdpServer
 
         _clients.Clear();
 
-        _logger?.Log("Motion server stopped.");
+        _logger?.Log(UiText.Log_MotionServerStopped);
     }
 
     private void ResetUDPSocket()

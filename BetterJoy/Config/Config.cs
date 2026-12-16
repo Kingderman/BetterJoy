@@ -1,3 +1,4 @@
+using BetterJoy.Localization;
 using BetterJoy.Logging;
 using System;
 using System.Configuration;
@@ -85,7 +86,7 @@ public abstract class Config
                 defaultValueTxt = $"{defaultValue}";
             }
 
-            _logger?.Log($"Invalid value \"{value}\" for setting {key}! Using safe value \"{defaultValueTxt}\".", LogLevel.Warning);
+            _logger?.Log(UiText.Format(nameof(UiText.Log_InvalidSetting), value, key, defaultValueTxt), LogLevel.Warning);
         }
     }
 }

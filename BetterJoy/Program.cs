@@ -3,6 +3,7 @@ using BetterJoy.Collections;
 using BetterJoy.Config;
 using BetterJoy.Exceptions;
 using BetterJoy.Forms;
+using BetterJoy.Localization;
 using BetterJoy.Logging;
 using BetterJoy.Network.Server;
 using Nefarius.Drivers.HidHide;
@@ -69,24 +70,24 @@ internal class Program
         }
         catch (VigemBusNotFoundException e)
         {
-            _logger?.Log("Could not connect to VIGEmBus. Make sure VIGEmBus driver is installed correctly.", e);
+            _logger?.Log(UiText.Log_VigemNotFound, e);
         }
         catch (VigemBusAccessFailedException e)
         {
-            _logger?.Log("Could not connect to VIGEmBus. VIGEmBus is busy. Try restarting your computer or reinstalling VIGEmBus driver.", e);
+            _logger?.Log(UiText.Log_VigemBusy, e);
         }
         catch (VigemBusVersionMismatchException e)
         {
-            _logger?.Log("Could not connect to VIGEmBus. The installed VIGEmBus driver is not compatible. Install a newer version of VIGEmBus driver.", e);
+            _logger?.Log(UiText.Log_VigemVersion, e);
         }
         catch (VigemAllocFailedException e)
         {
-            _logger?.Log("Could not connect to VIGEmBus. Allocation failed. Try restarting your computer or reinstalling VIGEmBus driver.", e);
+            _logger?.Log(UiText.Log_VigemAlloc, e);
         }
         catch (VigemAlreadyConnectedException e)
         {
             // should not happen
-            _logger?.Log("VIGEmBus is already connected.", e);
+            _logger?.Log(UiText.Log_VigemAlreadyConnected, e);
         }
 
         foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
@@ -110,7 +111,7 @@ internal class Program
 
         if (!Config.MotionServer)
         {
-            _logger?.Log("Motion server is OFF.");
+            _logger?.Log(UiText.Log_MotionServerOff);
         }
         else
         {
@@ -119,7 +120,7 @@ internal class Program
 
         UpdateInputEvents();
 
-        _logger?.Log("All systems go.");
+        _logger?.Log(UiText.Log_AllSystemsGo);
         Mgr.Start();
         _isRunning = true;
     }
@@ -135,7 +136,7 @@ internal class Program
 
             if (!_hidHideService.IsInstalled)
             {
-                _logger?.Log("HIDHide is not installed.", LogLevel.Warning);
+                _logger?.Log(UiText.Log_HidHideNotInstalled, LogLevel.Warning);
                 return;
             }
 
@@ -158,11 +159,11 @@ internal class Program
         }
         catch (Exception e)
         {
-            _logger?.Log("Unable to start HIDHide.", e);
+            _logger?.Log(UiText.Log_HidHideStartFailed, e);
             return;
         }
 
-        _logger?.Log("HIDHide is enabled.");
+        _logger?.Log(UiText.Log_HidHideEnabled);
     }
 
     public static void AddDeviceToBlocklist(HIDApi.Device device)
@@ -179,7 +180,7 @@ internal class Program
             var instance = device.GetInstance();
             if (instance.Length == 0)
             {
-                _logger?.Log("Unable to get device instance.", LogLevel.Error);
+                _logger?.Log(UiText.Log_NoDeviceInstance, LogLevel.Error);
             }
             else
             {
@@ -189,7 +190,7 @@ internal class Program
             var parentInstance = device.GetParentInstance();
             if (parentInstance.Length == 0)
             {
-                _logger?.Log("Unable to get device parent instance.", LogLevel.Error);
+                _logger?.Log(UiText.Log_NoParentInstance, LogLevel.Error);
             }
             else
             {
@@ -205,7 +206,7 @@ internal class Program
         }
         catch (Exception e)
         {
-            _logger?.Log("Unable to add controller to block-list.", e);
+            _logger?.Log(UiText.Log_BlockListFailed, e);
         }
     }
 
@@ -407,11 +408,11 @@ internal class Program
         }
         catch (Exception e)
         {
-            _logger?.Log("Unable to disable HIDHide.", e);
+            _logger?.Log(UiText.Log_HidHideDisableFailed, e);
             return;
         }
 
-        _logger?.Log("HIDHide is disabled.");
+        _logger?.Log(UiText.Log_HidHideDisabled);
     }
 
     public static void UpdateThirdpartyControllers(List<SController> controllers)
@@ -449,8 +450,9 @@ internal class Program
     {
         Environment.CurrentDirectory = AppDomain.CurrentDomain.BaseDirectory;
 
-        // Setting the culturesettings so float gets parsed correctly
+        // Keep parsing independent of the Windows locale. UI language is separate.
         CultureInfo.CurrentCulture = new CultureInfo("en-US", false);
+        AppLanguage.ApplyFromConfig();
 
         // Set the correct DLL for the current OS
         SetupDlls();
@@ -459,7 +461,7 @@ internal class Program
         {
             if (!_mutexInstance.WaitOne(0, false))
             {
-                MessageBox.Show("Instance already running.", "BetterJoy");
+                MessageBox.Show(UiText.Log_InstanceAlreadyRunning, UiText.Main_TrayTitle);
                 return;
             }
 

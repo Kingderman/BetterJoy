@@ -3,6 +3,7 @@ using BetterJoy.Controller;
 using BetterJoy.Forms;
 using BetterJoy.HIDApi.Exceptions;
 using BetterJoy.HIDApi.Native;
+using BetterJoy.Localization;
 using BetterJoy.Logging;
 using System;
 using System.Diagnostics;
@@ -107,17 +108,17 @@ public class JoyconManager
         }
         catch (BadImageFormatException e)
         {
-            _logger?.Log("Invalid hidapi.dll. (32 bits VS 64 bits)", e);
+            _logger?.Log(UiText.Log_InvalidHidapiDll, e);
             return false;
         }
         catch (HIDApiInitFailedException e)
         {
-            _logger?.Log("Could not initialize hidapi.", e);
+            _logger?.Log(UiText.Log_HidapiInitFailed, e);
             return false;
         }
         catch (HIDApiCallbackFailedException e)
         {
-            _logger?.Log("Could not register hidapi callback.", e);
+            _logger?.Log(UiText.Log_HidapiCallbackFailed, e);
             HIDApi.Manager.Exit();
             return false;
         }
@@ -137,7 +138,7 @@ public class JoyconManager
                 }
                 catch (Exception e)
                 {
-                    _logger?.Log("Task devices notification error.", e);
+                    _logger?.Log(UiText.Log_DeviceNotificationError, e);
                     throw;
                 }
             }
@@ -271,7 +272,7 @@ public class JoyconManager
                     type = Joycon.ControllerType.N64;
                     break;
                 default:
-                    _logger?.Log($"Invalid product ID: {info.ProductId}.", LogLevel.Error);
+                    _logger?.Log(UiText.Format(nameof(UiText.Log_InvalidProductId), info.ProductId), LogLevel.Error);
                     return;
             }
         }
@@ -279,7 +280,7 @@ public class JoyconManager
         {
             if (!Enum.IsDefined(typeof(Joycon.ControllerType), thirdParty.Type))
             {
-                _logger?.Log($"Invalid third-party controller type: {thirdParty.Type}.", LogLevel.Error);
+                _logger?.Log(UiText.Format(nameof(UiText.Log_InvalidThirdPartyType), thirdParty.Type), LogLevel.Error);
                 return;
             }
 
@@ -299,7 +300,7 @@ public class JoyconManager
             // don't show an error message when the controller was dropped without hidapi callback notification (after standby for example)
             if (!reconnect)
             {
-                _logger?.Log($"Unable to open device: {HIDApi.Manager.GetError()}.", LogLevel.Error);
+                _logger?.Log(UiText.Format(nameof(UiText.Log_UnableToOpenDevice), HIDApi.Manager.GetError()), LogLevel.Error);
             }
 
             return;
@@ -309,7 +310,7 @@ public class JoyconManager
 
         var index = GetControllerIndex(type);
         var name = Joycon.GetControllerName(type);
-        _logger?.Log($"[P{index + 1}] {name} connected.");
+        _logger?.Log(UiText.Format(nameof(UiText.Log_ControllerConnected), index + 1, name));
 
         // Add controller to block-list for HidHide
         Program.AddDeviceToBlocklist(device);
@@ -334,7 +335,7 @@ public class JoyconManager
         }
         catch (Exception e)
         {
-            _logger?.Log($"[P{index + 1}] Could not connect.", e);
+            _logger?.Log(UiText.Format(nameof(UiText.Log_CouldNotConnect), index + 1), e);
             return;
         }
         finally
@@ -365,7 +366,7 @@ public class JoyconManager
             }
             catch (Exception e)
             {
-                _logger?.Log("Could not connect the virtual controller. Retrying...", e);
+                _logger?.Log(UiText.Log_VirtualConnectRetry, e);
 
                 ReconnectVirtualControllerDelayed(controller);
             }
@@ -412,7 +413,7 @@ public class JoyconManager
             }
             catch (Exception e)
             {
-                _logger?.Log("Could not connect the virtual controller for the unjoined joycon. Retrying...", e);
+                _logger?.Log(UiText.Log_VirtualUnjoinedRetry, e);
 
                 ReconnectVirtualControllerDelayed(otherController);
             }
@@ -425,7 +426,7 @@ public class JoyconManager
         }
 
         var name = controller.GetControllerName();
-        _logger?.Log($"[P{controller.PadId + 1}] {name} disconnected.");
+        _logger?.Log(UiText.Format(nameof(UiText.Log_ControllerDisconnected), controller.PadId + 1, name));
     }
 
     private void OnDeviceDisconnected(ControllerIdentifier deviceIdentifier)
@@ -484,11 +485,11 @@ public class JoyconManager
         try
         {
             controller.ConnectViGEm();
-            _logger?.Log($"[P{controller.PadId + 1}] Virtual controller reconnected.");
+            _logger?.Log(UiText.Format(nameof(UiText.Log_VirtualReconnected), controller.PadId + 1));
         }
         catch (Exception e)
         {
-            _logger?.Log($"[P{controller.PadId + 1}] Could not reconnect the virtual controller. Retrying...", e);
+            _logger?.Log(UiText.Format(nameof(UiText.Log_VirtualReconnectRetry), controller.PadId + 1), e);
 
             ReconnectVirtualControllerDelayed(controller);
         }
@@ -689,7 +690,7 @@ public class JoyconManager
         }
         catch (HIDApiCallbackFailedException e)
         {
-            _logger?.Log("Could not deregister the device notifications callback.", e);
+            _logger?.Log(UiText.Log_HidapiDeregisterFailed, e);
         }
 
         await _devicesNotificationTask;
@@ -828,7 +829,7 @@ public class JoyconManager
             }
             catch (Exception e)
             {
-                _logger?.Log("Could not connect the virtual controller for the split joycon. Retrying...", e);
+                _logger?.Log(UiText.Log_VirtualSplitRetry, e);
 
                 if (keep && !controller.IsViGEmSetup())
                 {

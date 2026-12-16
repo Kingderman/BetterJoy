@@ -1,3 +1,4 @@
+using BetterJoy.Localization;
 using BetterJoy.Logging;
 using System;
 using static BetterJoy.Controller.Joycon;
@@ -99,7 +100,7 @@ public class ControllerConfig : Config
             RumbleIntensity = Math.Clamp(RumbleIntensity, 0, 100);
             if (ShowErrors)
             {
-                _logger?.Log($"Invalid value \"{entered}\" for setting RumbleIntensity! Using safe value \"{RumbleIntensity}\".", LogLevel.Warning);
+                _logger?.Log(UiText.Format(nameof(UiText.Log_InvalidSetting), entered, "RumbleIntensity", RumbleIntensity), LogLevel.Warning);
             }
         }
         TryUpdateSetting("ShowAsXInput", ref ShowAsXInput);

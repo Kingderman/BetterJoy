@@ -1,4 +1,5 @@
 using BetterJoy.Controller;
+using BetterJoy.Localization;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -22,6 +23,7 @@ public partial class Reassign : Form
     public Reassign()
     {
         InitializeComponent();
+        ApplyLocalization();
 
         var menuJoyButtons = CreateMenuJoyButtons();
 
@@ -38,10 +40,7 @@ public partial class Reassign : Form
             c.Tag = c.Name[4..];
             GetPrettyName(c);
 
-            tip_reassign.SetToolTip(
-                c,
-                $"Left-click to detect input.{Environment.NewLine}Middle-click to clear to default.{Environment.NewLine}Right-click to see more options."
-            );
+            tip_reassign.SetToolTip(c, UiText.Reassign_Tip);
             c.MouseDown += Remap;
             c.Menu = (c.Parent == gb_inputs) ? menuJoyButtons : menuJoyButtonsNoDisable;
             c.TextAlign = ContentAlignment.MiddleLeft;
@@ -155,7 +154,19 @@ public partial class Reassign : Form
                     val.StartsWith("joy_") ? typeof(Joycon.Button) :
                     val.StartsWith("key_") ? typeof(KeyCode) : typeof(ButtonCode);
 
-            control.Text = Enum.GetName(type, int.Parse(val.AsSpan(4)));
+            var enumName = Enum.GetName(type, int.Parse(val.AsSpan(4))) ?? string.Empty;
+            if (type == typeof(ButtonAction))
+            {
+                control.Text = UiText.Get("Action_" + enumName);
+            }
+            else if (type == typeof(Joycon.Button))
+            {
+                control.Text = UiText.Get("Button_" + enumName);
+            }
+            else
+            {
+                control.Text = enumName;
+            }
         }
     }
 
@@ -170,6 +181,27 @@ public partial class Reassign : Form
         Close();
     }
 
+    private void ApplyLocalization()
+    {
+        AppLanguage.UseUiFont(this);
+        Text = UiText.Reassign_Title;
+        lbl_capture.Text = UiText.Reassign_Capture;
+        lbl_home.Text = UiText.Reassign_Home;
+        lbl_sl_l.Text = UiText.Reassign_SlLeft;
+        lbl_sr_l.Text = UiText.Reassign_SrLeft;
+        lbl_sl_r.Text = UiText.Reassign_SlRight;
+        lbl_sr_r.Text = UiText.Reassign_SrRight;
+        lbl_shake.Text = UiText.Reassign_Shake;
+        gb_inputs.Text = UiText.Reassign_Inputs;
+        gb_actions.Text = UiText.Reassign_Actions;
+        lbl_reset_mouse.Text = UiText.Reassign_RecentreGyro;
+        lbl_activate_gyro.Text = UiText.Reassign_ActivateGyro;
+        lbl_swap_ab.Text = UiText.Reassign_SwapAB;
+        lbl_swap_xy.Text = UiText.Reassign_SwapXY;
+        btn_ok.Text = UiText.Reassign_Ok;
+        btn_apply.Text = UiText.Main_Apply;
+    }
+
     private ContextMenuStrip CreateMenuJoyButtons()
     {
         var menuJoyButtons = new ContextMenuStrip(components);
@@ -177,7 +209,7 @@ public partial class Reassign : Form
         foreach (var action in Enum.GetValues<ButtonAction>())
         {
             var name = action.ToString();
-            var temp = new ToolStripMenuItem(name)
+            var temp = new ToolStripMenuItem(UiText.Get("Action_" + name))
             {
                 Name = name,
                 Tag = action
@@ -188,7 +220,7 @@ public partial class Reassign : Form
         foreach (var button in Enum.GetValues<Joycon.Button>())
         {
             var name = button.ToString();
-            var temp = new ToolStripMenuItem(name)
+            var temp = new ToolStripMenuItem(UiText.Get("Button_" + name))
             {
                 Name = name,
                 Tag = button
