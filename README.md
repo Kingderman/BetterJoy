@@ -8,6 +8,7 @@
  - support for Famicom, NES and N64 controllers
  - added the calibration of the controller with the calibrate button
  - added deadzone, range and anti-deadzone settings
+ - added a rumble intensity setting (0–100%, default 100%)
  - updated to .NET 10
  - updated hidapi and packages
  - use HidHide instead of the outdated HIDGuardian
@@ -52,6 +53,19 @@ Go to the [Releases tab](https://github.com/d3xMachina/BetterJoy/releases/)!
         2. Turn rumble up to 70-80% if you want rumble.
 
 * As of version 3, you can use the pro controller and Joycons as normal xbox controllers on your PC - try it with Steam!
+
+# Rumble strength
+`RumbleIntensity` is in the configuration panel (the same list as deadzone and range) and in `App.config`. It is a percent from 0 to 100.
+
+* **100** (the default) is full strength, the same vibration as before this setting existed.
+* **0** silences rumble.
+* Click **Apply** after editing the value. Checkboxes in that panel save themselves; this one is a text field.
+
+The value scales every rumble packet sent to the controller: game vibration from the virtual Xbox 360 or DualShock 4 device, and the locate-controller pulse. Left and right motors stay independent, so a game can still rumble one side harder than the other; this setting turns both down by the same amount. It changes amplitude only. `LowFreqRumble` and `HighFreqRumble` still set the pitch, and `EnableRumble` still turns game rumble off entirely.
+
+It is one global value. Deadzone, range, and rumble already come from that single configuration file, and each controller (including a joined Joy-Con pair) reads the same file. There is no per-controller settings store to hang a separate strength on.
+
+The scale is applied to the HD rumble amplitude code, which is logarithmic. 50 writes about half of that code, so the motor feels about half as strong, and the encoded bytes stay inside the range the controller accepts.
 
 # More Info
 Check out the [wiki](https://github.com/Davidobot/BetterJoy/wiki)! There, you'll find all sorts of goodness such as the changelog, description of app settings, the FAQ and Problems page, and info on how to make BetterJoy work with Steam *better*.
