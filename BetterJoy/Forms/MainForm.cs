@@ -1,6 +1,7 @@
 using BetterJoy.Config;
 using BetterJoy.Controller;
 using BetterJoy.Exceptions;
+using BetterJoy.Localization;
 using BetterJoy.Hardware.SubCommand;
 using BetterJoy.Logging;
 using BetterJoy.Properties;
@@ -38,6 +39,7 @@ public partial class MainForm : Form
 
     private ControllerAction _currentAction = ControllerAction.None;
     private bool _selectController = false;
+    private bool _configPanelReady;
 
     private bool _closing = false;
     private bool _close = false;
@@ -47,6 +49,7 @@ public partial class MainForm : Form
     public MainForm(ILogger? logger)
     {
         InitializeComponent();
+        ApplyLocalization();
         InitializeConsoleTextBox();
 
         _logger = logger;
@@ -56,7 +59,7 @@ public partial class MainForm : Form
         }
         else
         {
-            Print("Error initializing the log file.");
+            Print(UiText.Log_ErrorInitLog);
         }
 
         Config = new(_logger);
@@ -96,7 +99,8 @@ public partial class MainForm : Form
     {
         Control childControl;
 
-        if (key == "DebugType" ||
+        if (key == "Language" ||
+            key == "DebugType" ||
             key == "GyroToJoyOrMouse" ||
             key == "DoNotRejoinJoycons" ||
             key == "SticksShape")
@@ -104,7 +108,11 @@ public partial class MainForm : Form
             var comboBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
             var items = new List<string>();
 
-            if (key == "DebugType")
+            if (key == "Language")
+            {
+                items.AddRange(["auto", "en", "zh-CN"]);
+            }
+            else if (key == "DebugType")
             {
                 var enumValues = Enum.GetValues<Joycon.DebugType>();
                 items.AddRange([.. enumValues.Cast<Joycon.DebugType>().Select(e => e.ToString().ToLower())]);
@@ -169,20 +177,18 @@ public partial class MainForm : Form
                     Height = MathF.Round(30f * AutoScaleDimensions.Height / defaultDpi)
                 }
             );
-            settingsTable.Controls.Add(
-                new Label
-                {
-                    Text = myConfigs[i],
-                    TextAlign = ContentAlignment.MiddleLeft,
-                    AutoEllipsis = true,
-                    AutoSize = true,
-                    Anchor = AnchorStyles.Left
-                },
-                0,
-                i
-            );
-
-            var key = myConfigs[i];
+            var key = myConfigs[i] ?? "";
+            var label = new Label
+            {
+                Text = SettingText.Name(key),
+                Tag = key,
+                TextAlign = ContentAlignment.MiddleLeft,
+                AutoEllipsis = true,
+                AutoSize = true,
+                Anchor = AnchorStyles.Left
+            };
+            btnTip.SetToolTip(label, SettingText.Description(key));
+            settingsTable.Controls.Add(label, 0, i);
             var value = ConfigurationManager.AppSettings[key];
             var childControl = GenerateConfigItem(key, value);
             childControl.AutoSize = true;
@@ -191,6 +197,8 @@ public partial class MainForm : Form
 
             settingsTable.Controls.Add(childControl, 1, i);
         }
+
+        _configPanelReady = true;
     }
 
     private void InitializeConsoleTextBox()
@@ -216,7 +224,7 @@ public partial class MainForm : Form
 
         if (!init)
         {
-            notifyIcon.BalloonTipText = "Click the tray icon to maximise!";
+            notifyIcon.BalloonTipText = UiText.Main_TrayBalloon;
             notifyIcon.ShowBalloonTip(0);
         }
 
@@ -280,7 +288,7 @@ public partial class MainForm : Form
         }
         catch (Exception ex)
         {
-            _logger?.Log("Cannot retrieve run on boot state.", ex);
+            _logger?.Log(UiText.Log_CannotGetRunOnBoot, ex);
         }
 
         SystemEvents.PowerModeChanged += OnPowerChange;
@@ -312,7 +320,7 @@ public partial class MainForm : Form
         _closing = true;
         Enabled = false;
 
-        _logger?.Log("Closing...");
+        _logger?.Log(UiText.Log_Closing);
         SystemEvents.PowerModeChanged -= OnPowerChange;
         await Program.Stop();
         _logger?.Log("Closed.", LogLevel.Debug);
@@ -326,11 +334,11 @@ public partial class MainForm : Form
         switch (e.Mode)
         {
             case PowerModes.Resume:
-                _logger?.Log("Resume session.");
+                _logger?.Log(UiText.Log_Resume);
                 Program.SetSuspended(false);
                 break;
             case PowerModes.Suspend:
-                _logger?.Log("Suspend session.");
+                _logger?.Log(UiText.Log_Suspend);
                 Program.SetSuspended(true);
                 break;
         }
@@ -468,7 +476,7 @@ public partial class MainForm : Form
         }
         catch (Exception ex)
         {
-            _logger?.Log("Cannot set run on boot.", ex);
+            _logger?.Log(UiText.Log_CannotSetRunOnBoot, ex);
             startOnBoot.Checked = !startOnBoot.Checked;
         }
     }
@@ -524,7 +532,7 @@ public partial class MainForm : Form
         {
             var valCtl = settingsTable.GetControlFromPosition(1, row);
 
-            if (settingsTable.GetControlFromPosition(0, row)?.Text is string keyCtl &&
+            if (SettingKey(settingsTable.GetControlFromPosition(0, row)) is string keyCtl &&
                 settings[keyCtl] != null)
             {
                 if (valCtl is CheckBox checkBox)
@@ -552,11 +560,12 @@ public partial class MainForm : Form
             ConfigurationManager.RefreshSection(configFile.AppSettings.SectionInformation.Name);
 
             await ApplyConfig();
-            _logger?.Log("Configuration applied.");
+            _logger?.Log(UiText.Log_ConfigApplied);
+            RestartIfLanguageChanged(settings["Language"]?.Value);
         }
         catch (ConfigurationErrorsException ex)
         {
-            _logger?.Log("Error writing app settings.", ex);
+            _logger?.Log(UiText.Log_ConfigWriteError, ex);
         }
     }
 
@@ -593,6 +602,12 @@ public partial class MainForm : Form
 
     private async void ConfigItemChanged(object? sender, EventArgs e)
     {
+        // Combo boxes raise this while the panel is being built.
+        if (!_configPanelReady)
+        {
+            return;
+        }
+
         var control = sender as Control;
         var coord = settingsTable.GetPositionFromControl(control);
 
@@ -600,8 +615,8 @@ public partial class MainForm : Form
         {
             var configFile = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
             var settings = configFile.AppSettings.Settings;
-            if (settingsTable.GetControlFromPosition(coord.Column - 1, coord.Row)?.Text is string keyCtl &&
-                settings[keyCtl] != null)
+            var keyCtl = SettingKey(settingsTable.GetControlFromPosition(coord.Column - 1, coord.Row));
+            if (keyCtl != null && settings[keyCtl] != null)
             {
                 if (sender is CheckBox checkBox)
                 {
@@ -621,17 +636,66 @@ public partial class MainForm : Form
             ConfigurationManager.RefreshSection(configFile.AppSettings.SectionInformation.Name);
 
             await ApplyConfig();
-            _logger?.Log("Configuration applied.");
+            _logger?.Log(UiText.Log_ConfigApplied);
+            if (keyCtl == "Language")
+            {
+                RestartIfLanguageChanged(settings[keyCtl].Value);
+            }
         }
         catch (ConfigurationErrorsException ex)
         {
-            _logger?.Log("Error writing app settings.", ex);
+            _logger?.Log(UiText.Log_ConfigWriteError, ex);
         }
+    }
+
+    private static string? SettingKey(Control? label)
+    {
+        return label?.Tag as string ?? label?.Text;
+    }
+
+    private void RestartIfLanguageChanged(string? value)
+    {
+        if (!AppLanguage.NeedsRestart(value))
+        {
+            return;
+        }
+
+        AppLanguage.Apply(value);
+        MessageBox.Show(UiText.Language_Restart, UiText.Main_TrayTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        Restart();
+    }
+
+    private void ApplyLocalization()
+    {
+        AppLanguage.UseUiFont(this);
+        Text = UiText.Main_Title;
+        conCntrls.Text = UiText.Main_ConnectedControllers;
+        lb_github.Text = UiText.Main_Github;
+        startInTrayBox.Text = UiText.Main_StartInTray;
+        startOnBoot.Text = UiText.Main_StartOnBoot;
+        btn_open3rdP.Text = UiText.Main_AddControllers;
+        groupBox1.Text = UiText.Main_Configuration;
+        settingsApply.Text = UiText.Main_Apply;
+        if (AppLanguage.IsChinese)
+        {
+            settingsApply.Font = new Font("Microsoft YaHei UI", 8f);
+        }
+
+        showToolStripMenuItem.Text = UiText.Main_Show;
+        exitToolStripMenuItem.Text = UiText.Main_Exit;
+        notifyIcon.BalloonTipTitle = UiText.Main_TrayTitle;
+        notifyIcon.Text = UiText.Main_TrayTitle;
+        btnTip.SetToolTip(foldLbl, UiText.Main_ConfigTip);
+        btnTip.SetToolTip(con1, UiText.Main_JoinSplitTip);
+        btnTip.SetToolTip(con5, UiText.Main_JoinSplitTip);
+        SetCalibrateButtonText(_currentAction == ControllerAction.Calibrate);
+        SetLocateButtonText(_currentAction == ControllerAction.Locate);
+        btn_reassign_open.Text = UiText.Main_Remap;
     }
 
     private void SetCalibrateButtonText(bool ongoing = false)
     {
-        btn_calibrate.Text = ongoing ? "Select..." : "Calibrate";
+        btn_calibrate.Text = ongoing ? UiText.Main_Select : UiText.Main_Calibrate;
     }
 
     private void SetCalibrate(bool calibrate = true)
@@ -671,14 +735,14 @@ public partial class MainForm : Form
                 break;
             default:
                 _selectController = true;
-                _logger?.Log("Click on a controller to calibrate.");
+                _logger?.Log(UiText.Log_ClickToCalibrate);
                 break;
         }
     }
 
     private void SetLocateButtonText(bool ongoing = false)
     {
-        btn_locate.Text = ongoing ? "Select..." : "Locate";
+        btn_locate.Text = ongoing ? UiText.Main_Select : UiText.Main_Locate;
     }
 
     private void SetLocate(bool locate = true)
@@ -718,7 +782,7 @@ public partial class MainForm : Form
                 break;
             default:
                 _selectController = true;
-                _logger?.Log("Click on a controller to locate.");
+                _logger?.Log(UiText.Log_ClickToLocate);
                 break;
         }
     }
@@ -789,7 +853,7 @@ public partial class MainForm : Form
 
         if (_count == 0)
         {
-            console.Text = $"Calibrating motion...{Environment.NewLine}";
+            console.Text = UiText.Log_CalibratingMotion + Environment.NewLine;
             _countDown.Stop();
 
             controller.StartMotionCalibration();
@@ -802,8 +866,8 @@ public partial class MainForm : Form
         }
         else
         {
-            console.Text = $"Please keep the controller flat.{Environment.NewLine}";
-            console.Text += $"Calibration will start in {_count} seconds.{Environment.NewLine}";
+            console.Text = UiText.Log_KeepFlat + Environment.NewLine;
+            console.Text += UiText.Format(nameof(UiText.Log_CalibrationStartsIn), _count) + Environment.NewLine;
             _count--;
         }
     }
@@ -828,7 +892,7 @@ public partial class MainForm : Form
 
             if (controller.CalibrationMotionDatas.Count == 0)
             {
-                _logger?.Log("No motion data received, proceed to stick calibration anyway. Is the controller working ?", LogLevel.Warning);
+                _logger?.Log(UiText.Log_NoMotionData, LogLevel.Warning);
             }
             else
             {
@@ -860,7 +924,7 @@ public partial class MainForm : Form
                 motionData[4] = (short)QuickselectMedian(yA, rnd.Next);
                 motionData[5] = (short)QuickselectMedian(zA, rnd.Next);
 
-                console.Text += $"Motion calibration completed!!!{Environment.NewLine}";
+                console.Text += UiText.Log_MotionCalibrationDone + Environment.NewLine;
 
                 Settings.SaveCalibrationMotionData(CalibrationMotionData);
                 controller.GetActiveMotionData();
@@ -900,7 +964,7 @@ public partial class MainForm : Form
             _countDown.Stop();
             controller.StartSticksCalibration();
 
-            console.Text = $"Calibrating Sticks center position...{Environment.NewLine}";
+            console.Text = UiText.Log_CalibratingStickCenter + Environment.NewLine;
 
             _count = 3;
             _countDown = new Timer();
@@ -911,8 +975,8 @@ public partial class MainForm : Form
         }
         else
         {
-            console.Text = $"Please keep the sticks at the center position.{Environment.NewLine}";
-            console.Text += $"Calibration will start in {_count} seconds.{Environment.NewLine}";
+            console.Text = UiText.Log_KeepSticksCenter + Environment.NewLine;
+            console.Text += UiText.Format(nameof(UiText.Log_CalibrationStartsIn), _count) + Environment.NewLine;
             _count--;
         }
     }
@@ -937,7 +1001,7 @@ public partial class MainForm : Form
 
             if (controller.CalibrationStickDatas.Count == 0)
             {
-                _logger?.Log("No stick positions received, calibration canceled. Is the controller working ?", LogLevel.Warning);
+                _logger?.Log(UiText.Log_NoStickData, LogLevel.Warning);
                 CancelCalibrate(controller);
                 return;
             }
@@ -969,7 +1033,7 @@ public partial class MainForm : Form
 
             ClearCalibrateDatas(controller);
 
-            console.Text += $"Sticks center position calibration completed!!!{Environment.NewLine}";
+            console.Text += UiText.Log_StickCenterDone + Environment.NewLine;
 
             _count = 5;
             _countDown = new Timer();
@@ -1003,7 +1067,7 @@ public partial class MainForm : Form
             _countDown.Stop();
             controller.StartSticksCalibration();
 
-            console.Text = $"Calibrating Sticks min and max position...{Environment.NewLine}";
+            console.Text = UiText.Log_CalibratingStickRange + Environment.NewLine;
 
             _count = 5;
             _countDown = new Timer();
@@ -1014,8 +1078,8 @@ public partial class MainForm : Form
         }
         else
         {
-            console.Text = $"Please move the sticks in a circle when the calibration starts.{Environment.NewLine}";
-            console.Text += $"Calibration will start in {_count} seconds.{Environment.NewLine}";
+            console.Text = UiText.Log_MoveSticksCircle + Environment.NewLine;
+            console.Text += UiText.Format(nameof(UiText.Log_CalibrationStartsIn), _count) + Environment.NewLine;
             _count--;
         }
     }
@@ -1040,7 +1104,7 @@ public partial class MainForm : Form
 
             if (controller.CalibrationStickDatas.Count == 0)
             {
-                _logger?.Log("No stick positions received, calibration canceled. Is the controller working ?", LogLevel.Warning);
+                _logger?.Log(UiText.Log_NoStickData, LogLevel.Warning);
                 CancelCalibrate(controller);
                 return;
             }
@@ -1074,7 +1138,7 @@ public partial class MainForm : Form
 
             ClearCalibrateDatas(controller);
 
-            console.Text += $"Sticks min and max position calibration completed!!!{Environment.NewLine}";
+            console.Text += UiText.Log_StickRangeDone + Environment.NewLine;
 
             Settings.SaveCaliSticksData(CaliSticksData);
             controller.GetActiveSticksData();
@@ -1097,7 +1161,7 @@ public partial class MainForm : Form
     {
         if (disconnected)
         {
-            _logger?.Log("Controller disconnected, calibration canceled.");
+            _logger?.Log(UiText.Log_CalibrationDisconnected);
         }
 
         SetCalibrate(false);

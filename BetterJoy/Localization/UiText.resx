@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Main_Title" xml:space="preserve"><value>BetterJoy LTS</value></data>
+  <data name="Main_ConnectedControllers" xml:space="preserve"><value>Connected Controllers</value></data>
+  <data name="Main_Github" xml:space="preserve"><value>Github</value></data>
+  <data name="Main_StartInTray" xml:space="preserve"><value>Start in tray</value></data>
+  <data name="Main_StartOnBoot" xml:space="preserve"><value>Start on boot</value></data>
+  <data name="Main_AddControllers" xml:space="preserve"><value>Add Controllers</value></data>
+  <data name="Main_Configuration" xml:space="preserve"><value>Configuration</value></data>
+  <data name="Main_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Main_Calibrate" xml:space="preserve"><value>Calibrate</value></data>
+  <data name="Main_Select" xml:space="preserve"><value>Select...</value></data>
+  <data name="Main_Remap" xml:space="preserve"><value>Remap</value></data>
+  <data name="Main_Locate" xml:space="preserve"><value>Locate</value></data>
+  <data name="Main_Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Main_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Main_ConfigTip" xml:space="preserve"><value>Config</value></data>
+  <data name="Main_JoinSplitTip" xml:space="preserve"><value>Click on Joycons to join/split them</value></data>
+  <data name="Main_TrayBalloon" xml:space="preserve"><value>Click the tray icon to maximise!</value></data>
+  <data name="Main_TrayTitle" xml:space="preserve"><value>BetterJoy</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>The interface language was changed. BetterJoy will restart.</value></data>
+  <data name="Setting_ConfigKey" xml:space="preserve"><value>App.config key: {0}</value></data>
+  <data name="Reassign_Title" xml:space="preserve"><value>Map Special Buttons</value></data>
+  <data name="Reassign_Capture" xml:space="preserve"><value>Capture</value></data>
+  <data name="Reassign_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Reassign_SlLeft" xml:space="preserve"><value>SL Left Joycon</value></data>
+  <data name="Reassign_SrLeft" xml:space="preserve"><value>SR Left Joycon</value></data>
+  <data name="Reassign_SlRight" xml:space="preserve"><value>SL Right Joycon</value></data>
+  <data name="Reassign_SrRight" xml:space="preserve"><value>SR Right Joycon</value></data>
+  <data name="Reassign_Shake" xml:space="preserve"><value>Shake</value></data>
+  <data name="Reassign_Inputs" xml:space="preserve"><value>Inputs</value></data>
+  <data name="Reassign_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Reassign_RecentreGyro" xml:space="preserve"><value>Re-Centre Gyro</value></data>
+  <data name="Reassign_ActivateGyro" xml:space="preserve"><value>Activate Gyro</value></data>
+  <data name="Reassign_SwapAB" xml:space="preserve"><value>Swap AB</value></data>
+  <data name="Reassign_SwapXY" xml:space="preserve"><value>Swap XY</value></data>
+  <data name="Reassign_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Reassign_Tip" xml:space="preserve"><value>Left-click to detect input.
+Middle-click to clear to default.
+Right-click to see more options.</value></data>
+  <data name="Action_None" xml:space="preserve"><value>None</value></data>
+  <data name="Action_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="ThirdParty_Title" xml:space="preserve"><value>Add 3rd-Party Controllers</value></data>
+  <data name="ThirdParty_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="ThirdParty_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="ThirdParty_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ThirdParty_AllDevices" xml:space="preserve"><value>All Devices</value></data>
+  <data name="ThirdParty_SwitchControllers" xml:space="preserve"><value>Switch Controllers</value></data>
+  <data name="ThirdParty_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="ThirdParty_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="ThirdParty_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Button_DpadDown" xml:space="preserve"><value>DpadDown</value></data>
+  <data name="Button_DpadRight" xml:space="preserve"><value>DpadRight</value></data>
+  <data name="Button_DpadLeft" xml:space="preserve"><value>DpadLeft</value></data>
+  <data name="Button_DpadUp" xml:space="preserve"><value>DpadUp</value></data>
+  <data name="Button_SL" xml:space="preserve"><value>SL</value></data>
+  <data name="Button_SR" xml:space="preserve"><value>SR</value></data>
+  <data name="Button_Minus" xml:space="preserve"><value>Minus</value></data>
+  <data name="Button_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Button_Plus" xml:space="preserve"><value>Plus</value></data>
+  <data name="Button_Capture" xml:space="preserve"><value>Capture</value></data>
+  <data name="Button_Stick" xml:space="preserve"><value>Stick</value></data>
+  <data name="Button_Shoulder1" xml:space="preserve"><value>Shoulder1</value></data>
+  <data name="Button_Shoulder2" xml:space="preserve"><value>Shoulder2</value></data>
+  <data name="Button_B" xml:space="preserve"><value>B</value></data>
+  <data name="Button_A" xml:space="preserve"><value>A</value></data>
+  <data name="Button_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Button_X" xml:space="preserve"><value>X</value></data>
+  <data name="Button_Stick2" xml:space="preserve"><value>Stick2</value></data>
+  <data name="Button_Shoulder21" xml:space="preserve"><value>Shoulder21</value></data>
+  <data name="Button_Shoulder22" xml:space="preserve"><value>Shoulder22</value></data>
+  <data name="Controller_JoyconLeft" xml:space="preserve"><value>Left joycon</value></data>
+  <data name="Controller_JoyconRight" xml:space="preserve"><value>Right joycon</value></data>
+  <data name="Controller_Pro" xml:space="preserve"><value>Pro controller</value></data>
+  <data name="Controller_SNES" xml:space="preserve"><value>SNES controller</value></data>
+  <data name="Controller_NES" xml:space="preserve"><value>NES controller</value></data>
+  <data name="Controller_FamicomI" xml:space="preserve"><value>Famicom I controller</value></data>
+  <data name="Controller_FamicomII" xml:space="preserve"><value>Famicom II controller</value></data>
+  <data name="Controller_N64" xml:space="preserve"><value>N64 controller</value></data>
+  <data name="Controller_Generic" xml:space="preserve"><value>Controller</value></data>
+  <data name="Log_ErrorInitLog" xml:space="preserve"><value>Error initializing the log file.</value></data>
+  <data name="Log_CannotGetRunOnBoot" xml:space="preserve"><value>Cannot retrieve run on boot state.</value></data>
+  <data name="Log_Closing" xml:space="preserve"><value>Closing...</value></data>
+  <data name="Log_Resume" xml:space="preserve"><value>Resume session.</value></data>
+  <data name="Log_Suspend" xml:space="preserve"><value>Suspend session.</value></data>
+  <data name="Log_CannotSetRunOnBoot" xml:space="preserve"><value>Cannot set run on boot.</value></data>
+  <data name="Log_ConfigApplied" xml:space="preserve"><value>Configuration applied.</value></data>
+  <data name="Log_ConfigWriteError" xml:space="preserve"><value>Error writing app settings.</value></data>
+  <data name="Log_ClickToCalibrate" xml:space="preserve"><value>Click on a controller to calibrate.</value></data>
+  <data name="Log_ClickToLocate" xml:space="preserve"><value>Click on a controller to locate.</value></data>
+  <data name="Log_NoMotionData" xml:space="preserve"><value>No motion data received, proceed to stick calibration anyway. Is the controller working ?</value></data>
+  <data name="Log_NoStickData" xml:space="preserve"><value>No stick positions received, calibration canceled. Is the controller working ?</value></data>
+  <data name="Log_CalibrationDisconnected" xml:space="preserve"><value>Controller disconnected, calibration canceled.</value></data>
+  <data name="Log_CalibratingMotion" xml:space="preserve"><value>Calibrating motion...</value></data>
+  <data name="Log_KeepFlat" xml:space="preserve"><value>Please keep the controller flat.</value></data>
+  <data name="Log_CalibrationStartsIn" xml:space="preserve"><value>Calibration will start in {0} seconds.</value></data>
+  <data name="Log_MotionCalibrationDone" xml:space="preserve"><value>Motion calibration completed!!!</value></data>
+  <data name="Log_CalibratingStickCenter" xml:space="preserve"><value>Calibrating Sticks center position...</value></data>
+  <data name="Log_KeepSticksCenter" xml:space="preserve"><value>Please keep the sticks at the center position.</value></data>
+  <data name="Log_StickCenterDone" xml:space="preserve"><value>Sticks center position calibration completed!!!</value></data>
+  <data name="Log_CalibratingStickRange" xml:space="preserve"><value>Calibrating Sticks min and max position...</value></data>
+  <data name="Log_MoveSticksCircle" xml:space="preserve"><value>Please move the sticks in a circle when the calibration starts.</value></data>
+  <data name="Log_StickRangeDone" xml:space="preserve"><value>Sticks min and max position calibration completed!!!</value></data>
+  <data name="Log_ResettingConnection" xml:space="preserve"><value>Resetting connection.</value></data>
+  <data name="Log_UsingUsb" xml:space="preserve"><value>Using USB.</value></data>
+  <data name="Log_UsingBluetooth" xml:space="preserve"><value>Using Bluetooth.</value></data>
+  <data name="Log_UnknownDeviceType" xml:space="preserve"><value>Unknown device type: {0}</value></data>
+  <data name="Log_PoweringOff" xml:space="preserve"><value>Powering off.</value></data>
+  <data name="Log_LowBattery" xml:space="preserve"><value>Controller {0} ({1}) - low battery notification!</value></data>
+  <data name="Log_Dropped" xml:space="preserve"><value>Dropped.</value></data>
+  <data name="Log_SoftReconnect" xml:space="preserve"><value>Attempt soft reconnect...</value></data>
+  <data name="Log_DroppedInvalidHandle" xml:space="preserve"><value>Dropped (invalid handle).</value></data>
+  <data name="Log_Disconnected" xml:space="preserve"><value>Disconnected.</value></data>
+  <data name="Log_PollCannotStart" xml:space="preserve"><value>Poll thread cannot start!</value></data>
+  <data name="Log_ReceiveThreadError" xml:space="preserve"><value>Thread receive reports error.</value></data>
+  <data name="Log_SendThreadError" xml:space="preserve"><value>Thread send commands error.</value></data>
+  <data name="Log_Ready" xml:space="preserve"><value>Ready.</value></data>
+  <data name="Log_SensorCalibrationMissing" xml:space="preserve"><value>Some sensor calibrations datas are missing, fallback to default ones.</value></data>
+  <data name="Log_CalibrationReadError" xml:space="preserve"><value>Error while reading calibration datas.</value></data>
+  <data name="Log_UsingUserStickCalibration" xml:space="preserve"><value>Using user sticks calibration.</value></data>
+  <data name="Log_UsingControllerStickCalibration" xml:space="preserve"><value>Using controller sticks calibration.</value></data>
+  <data name="Log_UsingDefaultStickCalibration" xml:space="preserve"><value>Using default sticks calibration.</value></data>
+  <data name="Log_UsingUserSensorCalibration" xml:space="preserve"><value>Using user sensors calibration.</value></data>
+  <data name="Log_UsingControllerSensorCalibration" xml:space="preserve"><value>Using controller sensors calibration.</value></data>
+  <data name="Log_UsingDefaultSensorCalibration" xml:space="preserve"><value>Using default sensors calibration.</value></data>
+  <data name="Log_ReadSpiError" xml:space="preserve"><value>ReadSPI error.</value></data>
+  <data name="Log_InvalidSetting" xml:space="preserve"><value>Invalid value "{0}" for setting {1}! Using safe value "{2}".</value></data>
+  <data name="Log_InvalidHidapiDll" xml:space="preserve"><value>Invalid hidapi.dll. (32 bits VS 64 bits)</value></data>
+  <data name="Log_HidapiInitFailed" xml:space="preserve"><value>Could not initialize hidapi.</value></data>
+  <data name="Log_HidapiCallbackFailed" xml:space="preserve"><value>Could not register hidapi callback.</value></data>
+  <data name="Log_DeviceNotificationError" xml:space="preserve"><value>Task devices notification error.</value></data>
+  <data name="Log_InvalidProductId" xml:space="preserve"><value>Invalid product ID: {0}.</value></data>
+  <data name="Log_InvalidThirdPartyType" xml:space="preserve"><value>Invalid third-party controller type: {0}.</value></data>
+  <data name="Log_UnableToOpenDevice" xml:space="preserve"><value>Unable to open device: {0}.</value></data>
+  <data name="Log_ControllerConnected" xml:space="preserve"><value>[P{0}] {1} connected.</value></data>
+  <data name="Log_CouldNotConnect" xml:space="preserve"><value>[P{0}] Could not connect.</value></data>
+  <data name="Log_VirtualConnectRetry" xml:space="preserve"><value>Could not connect the virtual controller. Retrying...</value></data>
+  <data name="Log_VirtualUnjoinedRetry" xml:space="preserve"><value>Could not connect the virtual controller for the unjoined joycon. Retrying...</value></data>
+  <data name="Log_ControllerDisconnected" xml:space="preserve"><value>[P{0}] {1} disconnected.</value></data>
+  <data name="Log_VirtualReconnected" xml:space="preserve"><value>[P{0}] Virtual controller reconnected.</value></data>
+  <data name="Log_VirtualReconnectRetry" xml:space="preserve"><value>[P{0}] Could not reconnect the virtual controller. Retrying...</value></data>
+  <data name="Log_HidapiDeregisterFailed" xml:space="preserve"><value>Could not deregister the device notifications callback.</value></data>
+  <data name="Log_VirtualSplitRetry" xml:space="preserve"><value>Could not connect the virtual controller for the split joycon. Retrying...</value></data>
+  <data name="Log_UdpSocketClosed" xml:space="preserve"><value>UDP socket closed.</value></data>
+  <data name="Log_MotionServerPortBusy" xml:space="preserve"><value>Could not start motion server. Make sure that no other applications using the port {0} are running.</value></data>
+  <data name="Log_UdpReceiveError" xml:space="preserve"><value>Task UDP receive error.</value></data>
+  <data name="Log_UdpSendError" xml:space="preserve"><value>Task UDP send error.</value></data>
+  <data name="Log_MotionServerStarted" xml:space="preserve"><value>Motion server started on {0}:{1}.</value></data>
+  <data name="Log_MotionServerStopped" xml:space="preserve"><value>Motion server stopped.</value></data>
+  <data name="Log_VigemNotFound" xml:space="preserve"><value>Could not connect to VIGEmBus. Make sure VIGEmBus driver is installed correctly.</value></data>
+  <data name="Log_VigemBusy" xml:space="preserve"><value>Could not connect to VIGEmBus. VIGEmBus is busy. Try restarting your computer or reinstalling VIGEmBus driver.</value></data>
+  <data name="Log_VigemVersion" xml:space="preserve"><value>Could not connect to VIGEmBus. The installed VIGEmBus driver is not compatible. Install a newer version of VIGEmBus driver.</value></data>
+  <data name="Log_VigemAlloc" xml:space="preserve"><value>Could not connect to VIGEmBus. Allocation failed. Try restarting your computer or reinstalling VIGEmBus driver.</value></data>
+  <data name="Log_VigemAlreadyConnected" xml:space="preserve"><value>VIGEmBus is already connected.</value></data>
+  <data name="Log_MotionServerOff" xml:space="preserve"><value>Motion server is OFF.</value></data>
+  <data name="Log_AllSystemsGo" xml:space="preserve"><value>All systems go.</value></data>
+  <data name="Log_HidHideNotInstalled" xml:space="preserve"><value>HIDHide is not installed.</value></data>
+  <data name="Log_HidHideStartFailed" xml:space="preserve"><value>Unable to start HIDHide.</value></data>
+  <data name="Log_HidHideEnabled" xml:space="preserve"><value>HIDHide is enabled.</value></data>
+  <data name="Log_NoDeviceInstance" xml:space="preserve"><value>Unable to get device instance.</value></data>
+  <data name="Log_NoParentInstance" xml:space="preserve"><value>Unable to get device parent instance.</value></data>
+  <data name="Log_BlockListFailed" xml:space="preserve"><value>Unable to add controller to block-list.</value></data>
+  <data name="Log_HidHideDisableFailed" xml:space="preserve"><value>Unable to disable HIDHide.</value></data>
+  <data name="Log_HidHideDisabled" xml:space="preserve"><value>HIDHide is disabled.</value></data>
+  <data name="Log_InstanceAlreadyRunning" xml:space="preserve"><value>Instance already running.</value></data>
+  <data name="Setting_Language_Name" xml:space="preserve"><value>Language</value></data>
+  <data name="Setting_Language_Description" xml:space="preserve"><value>auto follows Windows. en is English. zh-CN is Simplified Chinese. The program restarts after a change.</value></data>
+  <data name="Setting_IP_Name" xml:space="preserve"><value>Motion server IP</value></data>
+  <data name="Setting_IP_Description" xml:space="preserve"><value>Default 127.0.0.1. Use 0.0.0.0 to listen on every network interface.</value></data>
+  <data name="Setting_Port_Name" xml:space="preserve"><value>Motion server port</value></data>
+  <data name="Setting_Port_Description" xml:space="preserve"><value>Default 26760. Change it only if another program already uses that port.</value></data>
+  <data name="Setting_MotionServer_Name" xml:space="preserve"><value>Motion server</value></data>
+  <data name="Setting_MotionServer_Description" xml:space="preserve"><value>Turns the Cemuhook motion server on or off.</value></data>
+  <data name="Setting_LowFreqRumble_Name" xml:space="preserve"><value>Low rumble pitch</value></data>
+  <data name="Setting_LowFreqRumble_Description" xml:space="preserve"><value>Pitch of the low rumble band, from 41 to 626. This does not change strength. Default 160.</value></data>
+  <data name="Setting_HighFreqRumble_Name" xml:space="preserve"><value>High rumble pitch</value></data>
+  <data name="Setting_HighFreqRumble_Description" xml:space="preserve"><value>Pitch of the high rumble band, from 82 to 1252. This does not change strength. Default 320.</value></data>
+  <data name="Setting_EnableRumble_Name" xml:space="preserve"><value>Enable rumble</value></data>
+  <data name="Setting_EnableRumble_Description" xml:space="preserve"><value>When off, game rumble is not sent to the controller.</value></data>
+  <data name="Setting_RumbleIntensity_Name" xml:space="preserve"><value>Rumble intensity</value></data>
+  <data name="Setting_RumbleIntensity_Description" xml:space="preserve"><value>Percent from 0 to 100. 100 is full strength. 0 silences rumble. Left and right motors stay independent.</value></data>
+  <data name="Setting_EnableShakeInput_Name" xml:space="preserve"><value>Shake input</value></data>
+  <data name="Setting_EnableShakeInput_Description" xml:space="preserve"><value>Shaking the controller presses an input. Currently only for the virtual DualShock 4.</value></data>
+  <data name="Setting_ShakeInputSensitivity_Name" xml:space="preserve"><value>Shake sensitivity</value></data>
+  <data name="Setting_ShakeInputSensitivity_Description" xml:space="preserve"><value>How easily a shake is detected. Default 10.</value></data>
+  <data name="Setting_ShakeInputDelay_Name" xml:space="preserve"><value>Shake delay</value></data>
+  <data name="Setting_ShakeInputDelay_Description" xml:space="preserve"><value>Minimum time between shake inputs, in milliseconds. Do not set this below 15. Default 200.</value></data>
+  <data name="Setting_SwapAB_Name" xml:space="preserve"><value>Swap A/B</value></data>
+  <data name="Setting_SwapAB_Description" xml:space="preserve"><value>Swaps A and B by button name, including extra mapped buttons.</value></data>
+  <data name="Setting_SwapXY_Name" xml:space="preserve"><value>Swap X/Y</value></data>
+  <data name="Setting_SwapXY_Description" xml:space="preserve"><value>Swaps X and Y by button name, including extra mapped buttons.</value></data>
+  <data name="Setting_AllowCalibration_Name" xml:space="preserve"><value>Allow calibration</value></data>
+  <data name="Setting_AllowCalibration_Description" xml:space="preserve"><value>Shows the Calibrate button.</value></data>
+  <data name="Setting_StickLeftDeadzone_Name" xml:space="preserve"><value>Left stick deadzone</value></data>
+  <data name="Setting_StickLeftDeadzone_Description" xml:space="preserve"><value>Inner deadzone from 0.0 to 1.0 when the controller's own calibration is not used. 0 disables it. Default 0.15.</value></data>
+  <data name="Setting_StickRightDeadzone_Name" xml:space="preserve"><value>Right stick deadzone</value></data>
+  <data name="Setting_StickRightDeadzone_Description" xml:space="preserve"><value>Inner deadzone from 0.0 to 1.0 when the controller's own calibration is not used. 0 disables it. Default 0.15.</value></data>
+  <data name="Setting_StickLeftRange_Name" xml:space="preserve"><value>Left stick range</value></data>
+  <data name="Setting_StickLeftRange_Description" xml:space="preserve"><value>Outer range from 0.0 to 1.0. 1 is the full range. 0.90 is about a 10% outer deadzone. Default 0.90.</value></data>
+  <data name="Setting_StickRightRange_Name" xml:space="preserve"><value>Right stick range</value></data>
+  <data name="Setting_StickRightRange_Description" xml:space="preserve"><value>Outer range from 0.0 to 1.0. 1 is the full range. 0.90 is about a 10% outer deadzone. Default 0.90.</value></data>
+  <data name="Setting_StickLeftAntiDeadzone_Name" xml:space="preserve"><value>Left stick anti-deadzone</value></data>
+  <data name="Setting_StickLeftAntiDeadzone_Description" xml:space="preserve"><value>Minimum output once the stick leaves the deadzone, from 0.0 to 1.0. Use 0.0,0.0 for separate X and Y. 0 disables it.</value></data>
+  <data name="Setting_StickRightAntiDeadzone_Name" xml:space="preserve"><value>Right stick anti-deadzone</value></data>
+  <data name="Setting_StickRightAntiDeadzone_Description" xml:space="preserve"><value>Minimum output once the stick leaves the deadzone, from 0.0 to 1.0. Use 0.0,0.0 for separate X and Y. 0 disables it.</value></data>
+  <data name="Setting_SticksShape_Name" xml:space="preserve"><value>Stick shape</value></data>
+  <data name="Setting_SticksShape_Description" xml:space="preserve"><value>circle, square, or n64. These words are the saved values.</value></data>
+  <data name="Setting_GyroAnalogSliders_Name" xml:space="preserve"><value>Gyro triggers</value></data>
+  <data name="Setting_GyroAnalogSliders_Description" xml:space="preserve"><value>Tilt controls the analog triggers. Works on a Pro Controller and on Joy-Con joined or held vertically.</value></data>
+  <data name="Setting_GyroAnalogSensitivity_Name" xml:space="preserve"><value>Gyro trigger sensitivity</value></data>
+  <data name="Setting_GyroAnalogSensitivity_Description" xml:space="preserve"><value>How far a tilt moves the triggers. A negative value reverses the direction. Default 400.</value></data>
+  <data name="Setting_UseHidHide_Name" xml:space="preserve"><value>Use HidHide</value></data>
+  <data name="Setting_UseHidHide_Description" xml:space="preserve"><value>Hides the physical controller from other programs. Recommended with Steam.</value></data>
+  <data name="Setting_HIDHideAlwaysOn_Name" xml:space="preserve"><value>HidHide stays on</value></data>
+  <data name="Setting_HIDHideAlwaysOn_Description" xml:space="preserve"><value>Keep hiding the controller after BetterJoy exits.</value></data>
+  <data name="Setting_PurgeAffectedDevices_Name" xml:space="preserve"><value>Clear hidden devices</value></data>
+  <data name="Setting_PurgeAffectedDevices_Description" xml:space="preserve"><value>Clears HidHide's affected-device list on exit.</value></data>
+  <data name="Setting_PurgeWhitelist_Name" xml:space="preserve"><value>Clear HidHide whitelist</value></data>
+  <data name="Setting_PurgeWhitelist_Description" xml:space="preserve"><value>Clears HidHide's application whitelist on startup. This can affect other programs.</value></data>
+  <data name="Setting_HomeLEDOn_Name" xml:space="preserve"><value>Home light</value></data>
+  <data name="Setting_HomeLEDOn_Description" xml:space="preserve"><value>Keeps the Home button light on.</value></data>
+  <data name="Setting_GyroToJoyOrMouse_Name" xml:space="preserve"><value>Gyro output</value></data>
+  <data name="Setting_GyroToJoyOrMouse_Description" xml:space="preserve"><value>none, joy_left, joy_right, or mouse. These words are the saved values.</value></data>
+  <data name="Setting_UseFilteredIMU_Name" xml:space="preserve"><value>Filtered motion</value></data>
+  <data name="Setting_UseFilteredIMU_Description" xml:space="preserve"><value>On uses filtered motion. Off uses raw motion, which is more responsive.</value></data>
+  <data name="Setting_AHRS_beta_Name" xml:space="preserve"><value>AHRS beta</value></data>
+  <data name="Setting_AHRS_beta_Description" xml:space="preserve"><value>Filter gain for the motion filter. Default 0.05.</value></data>
+  <data name="Setting_GyroMouseSensitivity_Name" xml:space="preserve"><value>Gyro mouse sensitivity</value></data>
+  <data name="Setting_GyroMouseSensitivity_Description" xml:space="preserve"><value>Use two numbers such as 1200,800 for X and Y.</value></data>
+  <data name="Setting_GyroStickSensitivity_Name" xml:space="preserve"><value>Gyro stick sensitivity</value></data>
+  <data name="Setting_GyroStickSensitivity_Description" xml:space="preserve"><value>Use two numbers such as 40.0,10.0 for X and Y.</value></data>
+  <data name="Setting_GyroStickReduction_Name" xml:space="preserve"><value>Gyro stick range</value></data>
+  <data name="Setting_GyroStickReduction_Description" xml:space="preserve"><value>Shrinks stick range while gyro-to-stick is active. 1 leaves the range unchanged. Default 1.5.</value></data>
+  <data name="Setting_GyroHoldToggle_Name" xml:space="preserve"><value>Hold for gyro</value></data>
+  <data name="Setting_GyroHoldToggle_Description" xml:space="preserve"><value>On: hold the mapped button. Off: press it to toggle.</value></data>
+  <data name="Setting_GyroLeftHanded_Name" xml:space="preserve"><value>Left-hand gyro</value></data>
+  <data name="Setting_GyroLeftHanded_Description" xml:space="preserve"><value>When two Joy-Con are joined, use the left one for gyro and shake.</value></data>
+  <data name="Setting_DragToggle_Name" xml:space="preserve"><value>Drag toggle</value></data>
+  <data name="Setting_DragToggle_Description" xml:space="preserve"><value>Changes drag behavior for buttons mapped to the mouse.</value></data>
+  <data name="Setting_ShowAsXInput_Name" xml:space="preserve"><value>Show as Xbox</value></data>
+  <data name="Setting_ShowAsXInput_Description" xml:space="preserve"><value>Exposes an Xbox 360 controller. Turn this off to use only the motion server.</value></data>
+  <data name="Setting_ShowAsDS4_Name" xml:space="preserve"><value>Show as DualShock 4</value></data>
+  <data name="Setting_ShowAsDS4_Description" xml:space="preserve"><value>Exposes a DualShock 4. Turn off Show as Xbox before using this.</value></data>
+  <data name="Setting_AutoPowerOff_Name" xml:space="preserve"><value>Power off on exit</value></data>
+  <data name="Setting_AutoPowerOff_Description" xml:space="preserve"><value>Turns off Bluetooth controllers when BetterJoy exits.</value></data>
+  <data name="Setting_PowerOffInactivity_Name" xml:space="preserve"><value>Inactivity power off</value></data>
+  <data name="Setting_PowerOffInactivity_Description" xml:space="preserve"><value>Minutes before a Bluetooth controller powers off. -1 never powers off automatically.</value></data>
+  <data name="Setting_HomeLongPowerOff_Name" xml:space="preserve"><value>Long-press power off</value></data>
+  <data name="Setting_HomeLongPowerOff_Description" xml:space="preserve"><value>Hold Capture on a left Joy-Con, or Home on a right or combined controller, for 2 seconds to power off.</value></data>
+  <data name="Setting_ChangeOrientationDoubleClick_Name" xml:space="preserve"><value>Double-click orientation</value></data>
+  <data name="Setting_ChangeOrientationDoubleClick_Description" xml:space="preserve"><value>Double-click the stick button to change a Joy-Con's orientation.</value></data>
+  <data name="Setting_DoNotRejoinJoycons_Name" xml:space="preserve"><value>Joy-Con joining</value></data>
+  <data name="Setting_DoNotRejoinJoycons_Description" xml:space="preserve"><value>none rejoins automatically. horizontal or vertical never rejoins. These words are the saved values.</value></data>
+  <data name="Setting_DebugType_Name" xml:space="preserve"><value>Debug log</value></data>
+  <data name="Setting_DebugType_Description" xml:space="preserve"><value>none, all, comms, threading, motion, rumble, shake, or dev. These words are the saved values. Debug lines are not shown in the window.</value></data>
+</root>

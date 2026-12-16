@@ -1,4 +1,5 @@
 using BetterJoy.Controller;
+using BetterJoy.Localization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,6 +20,7 @@ public partial class _3rdPartyControllers : Form
     public _3rdPartyControllers()
     {
         InitializeComponent();
+        ApplyLocalization();
         list_allControllers.HorizontalScrollbar = true;
         list_customControllers.HorizontalScrollbar = true;
 
@@ -36,6 +38,21 @@ public partial class _3rdPartyControllers : Form
 
         GetSavedThirdpartyControllers().ForEach(controller => list_customControllers.Items.Add(controller));
         RefreshControllerList();
+    }
+
+    private void ApplyLocalization()
+    {
+        AppLanguage.UseUiFont(this);
+        Text = UiText.ThirdParty_Title;
+        group_props.Text = UiText.ThirdParty_Settings;
+        label2.Text = UiText.ThirdParty_Type;
+        btn_apply.Text = UiText.Main_Apply;
+        btn_applyAndClose.Text = UiText.ThirdParty_Close;
+        lbl_all.Text = UiText.ThirdParty_AllDevices;
+        label1.Text = UiText.ThirdParty_SwitchControllers;
+        tip_device.SetToolTip(btn_add, UiText.ThirdParty_Add);
+        tip_device.SetToolTip(btn_remove, UiText.ThirdParty_Remove);
+        tip_device.SetToolTip(btn_refresh, UiText.ThirdParty_Refresh);
     }
 
     public static List<SController> GetSavedThirdpartyControllers()
